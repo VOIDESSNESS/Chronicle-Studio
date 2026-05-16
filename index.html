@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>The Chronicle Of Styles — Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#F5EFE8;--bg2:#EDE5DC;--bg3:#E3D9CE;
+  --surf:#FDFAF6;--surf2:#F2EBE2;
+  --bdr:rgba(139,105,75,.12);--bdr2:rgba(139,105,75,.26);
+  --ink:#1C1208;--ink2:#4A3828;--ink3:#7A6450;--ink4:#A89080;
+  --rose:#C4687A;--rose-lt:rgba(196,104,122,.10);--rose-md:rgba(196,104,122,.22);
+  --gold:#BF9B5A;--gold-lt:rgba(191,155,90,.13);
+  --blush:#EDD5D8;--blush2:#D9B8BC;
+  --shsm:0 2px 12px rgba(28,18,8,.06);
+  --sh:0 6px 28px rgba(28,18,8,.09);
+  --shlg:0 16px 56px rgba(28,18,8,.14);
+  --r:10px;--rsm:6px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --t:.22s;
+}
+[data-theme="dark"]{
+  --bg:#18120C;--bg2:#201810;--bg3:#2A201A;
+  --surf:#221A14;--surf2:#2C2218;
+  --bdr:rgba(253,250,246,.08);--bdr2:rgba(253,250,246,.18);
+  --ink:#F5EFE8;--ink2:#C8B8A8;--ink3:#907860;--ink4:#5A4838;
+  --rose:#D4788A;--rose-lt:rgba(212,120,138,.14);--rose-md:rgba(212,120,138,.26);
+  --gold:#CFA96A;--gold-lt:rgba(207,169,106,.13);
+  --blush:#3A2830;--blush2:#4A3840;
+  --shsm:0 2px 12px rgba(0,0,0,.3);--sh:0 6px 28px rgba(0,0,0,.4);--shlg:0 16px 56px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Cormorant Garamond',serif;background:var(--bg);color:var(--ink);cursor:none;transition:background .4s,color .4s}
+button,input,select,a{cursor:none}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}
+
+/* ─ CURSOR ─ */
+#cur{position:fixed;width:8px;height:8px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .18s var(--spring),height .18s var(--spring);mix-blend-mode:multiply}
+#curR{position:fixed;width:28px;height:28px;border:1.5px solid var(--rose);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .1s var(--ease);opacity:.5}
+[data-theme="dark"] #cur{mix-blend-mode:screen}
+
+/* ─ WELCOME ─ */
+#welcome{position:fixed;inset:0;z-index:9000;background:#080604;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 80%,rgba(196,104,122,.16),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 20%,rgba(191,155,90,.12),transparent 55%),#080604}
+.wgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(191,155,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(191,155,90,.05) 1px,transparent 1px);background-size:64px 64px}
+.wlines{position:absolute;inset:0;pointer-events:none}
+.wline{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25}
+.wline:nth-child(1){top:22%}.wline:nth-child(2){top:78%}
+.wc{position:relative;z-index:2;text-align:center;padding:0 48px;max-width:700px}
+.wey{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .8s .3s var(--ease) forwards}
+.wt{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(58px,9vw,104px);line-height:.9;letter-spacing:-3px;color:#F5EFE8;opacity:0;animation:fadeUp .9s .5s var(--ease) forwards}
+.wt em{color:var(--rose);display:block}
+.wb{width:1px;height:0;background:linear-gradient(var(--gold),transparent);margin:24px auto;opacity:0;animation:growLine .8s 1s var(--ease) forwards}
+.ws{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(245,239,232,.4);opacity:0;animation:fadeUp .7s .9s var(--ease) forwards}
+.wen{position:relative;overflow:hidden;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);padding:14px 40px;border:1px solid rgba(196,104,122,.5);background:none;margin-top:20px;opacity:0;animation:fadeUp .7s 1.3s var(--ease) forwards;transition:all .35s var(--spring)}
+.wen::before{content:'';position:absolute;inset:0;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);z-index:-1}
+.wen:hover::before{transform:scaleX(1)}
+.wen:hover{color:#F5EFE8}
+.wcr{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.25em;text-transform:uppercase;color:rgba(245,239,232,.18);white-space:nowrap;opacity:0;animation:fadeUp .5s 1.6s var(--ease) forwards}
+.wload{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,.05)}
+.wloadf{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));animation:loadBar 2.4s .2s var(--ease) forwards}
+#welcome.exit{animation:wExit .7s var(--ease) forwards;pointer-events:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes growLine{from{height:0;opacity:0}to{height:52px;opacity:.4}}
+@keyframes loadBar{from{width:0}to{width:100%}}
+@keyframes wExit{to{opacity:0;transform:scale(1.03)}}
+@keyframes clothesDrop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes morphPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+
+/* ─ APP ─ */
+#app{display:grid;grid-template-rows:48px 1fr;height:100vh;opacity:0;transition:opacity .5s}
+#app.vis{opacity:1}
+
+/* ─ TOPBAR ─ */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--surf);border-bottom:1px solid var(--bdr);z-index:200;box-shadow:var(--shsm);gap:10px}
+.brand{display:flex;align-items:baseline;gap:7px;flex-shrink:0}
+.brand-n{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:15.5px;letter-spacing:-.3px;color:var(--ink)}
+.brand-v{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose)}
+.tnav{display:flex;gap:2px;align-items:center}
+.tb{background:none;border:none;font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink4);padding:5px 9px;border-radius:var(--rsm);transition:all var(--t) var(--ease);position:relative}
+.tb::after{content:'';position:absolute;bottom:1px;left:50%;right:50%;height:1.5px;background:var(--rose);transition:all .25s var(--ease)}
+.tb:hover,.tb.on{color:var(--rose)}
+.tb:hover::after,.tb.on::after{left:8%;right:8%}
+.tacts{display:flex;gap:5px;align-items:center}
+.ibt{width:30px;height:30px;border-radius:var(--rsm);border:1px solid var(--bdr);background:none;display:flex;align-items:center;justify-content:center;color:var(--ink3);transition:all var(--t) var(--ease)}
+.ibt:hover{background:var(--rose-lt);border-color:var(--rose);color:var(--rose);transform:scale(1.06)}
+.ibt svg{width:13px;height:13px}
+
+/* ─ WORKSPACE ─ */
+#ws{display:grid;grid-template-columns:238px 1fr 272px;height:calc(100vh - 48px);overflow:hidden}
+
+/* ─ PANELS ─ */
+.pan{background:var(--surf);overflow-y:auto;overflow-x:hidden;position:relative}
+.pan::-webkit-scrollbar{width:2px}
+.pan::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold),transparent);position:sticky;top:0;z-index:20}
+.ph{padding:11px 14px 8px;border-bottom:1px solid var(--bdr);position:sticky;top:2px;background:var(--surf);z-index:15;backdrop-filter:blur(8px)}
+.pht{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.35em;text-transform:uppercase;color:var(--rose)}
+.ps{padding:10px 14px;border-bottom:1px solid var(--bdr)}
+.sl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink4);display:block;margin-bottom:8px}
+
+/* ─ COMPLEXION ─ */
+.cxg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cx{aspect-ratio:1;border-radius:50%;position:relative;transition:all .25s var(--spring)}
+.cx::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--rose);opacity:0;transition:opacity .2s}
+.cx.on::after{opacity:1}
+.cx:hover{transform:scale(1.12)}
+.cx.on{transform:scale(1.08)}
+
+/* ─ BODY TYPE ─ */
+.btg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bt{border:1px solid var(--bdr);border-radius:var(--r);background:var(--bg2);padding:7px 5px 6px;text-align:center;transition:all .25s var(--spring);position:relative;overflow:hidden}
+.bt::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--rose-lt),transparent);opacity:0;transition:opacity .2s}
+.bt:hover::before,.bt.on::before{opacity:1}
+.bt:hover{border-color:var(--rose);transform:translateY(-1px);box-shadow:var(--shsm)}
+.bt.on{border-color:var(--rose);background:var(--rose-lt)}
+.bt svg{width:30px;height:42px;display:block;margin:0 auto 3px}
+.bt-n{font-family:'Space Mono',monospace;font-size:6px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);display:block}
+
+/* ─ SLIDERS ─ */
+.pr{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.pr label{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);width:42px;flex-shrink:0}
+.pr input[type=range]{flex:1;height:2px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--rose) 0%,var(--rose) var(--p,50%),var(--bdr2) var(--p,50%));border-radius:2px;outline:none}
+.pr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--surf);border:2px solid var(--rose);box-shadow:0 1px 6px rgba(196,104,122,.3);transition:transform .15s var(--spring)}
+.pr input[type=range]:active::-webkit-slider-thumb{transform:scale(1.35)}
+.pv{font-family:'Space Mono',monospace;font-size:7px;color:var(--rose);width:16px;text-align:right;flex-shrink:0}
+
+/* ─ HAIR GRID ─ */
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:168px;overflow-y:auto}
+.hb{border:1px solid var(--bdr);border-radius:var(--r);background:var(--bg2);padding:6px 3px 5px;text-align:center;transition:all .22s var(--spring)}
+.hb svg{width:26px;height:26px;display:block;margin:0 auto 2px}
+.hb span{font-family:'Space Mono',monospace;font-size:5.8px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink4);display:block}
+.hb:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:var(--shsm)}
+.hb.on{border-color:var(--gold);background:var(--gold-lt)}
+
+/* ─ ART STYLE ─ */
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.asb{border:1px solid var(--bdr);border-radius:var(--rsm);background:var(--bg2);padding:6px 4px;font-family:'Space Mono',monospace;font-size:7px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);text-align:center;transition:all .22s var(--spring)}
+.asb:hover{border-color:var(--rose);color:var(--rose)}
+.asb.on{background:var(--rose-lt);border-color:var(--rose);color:var(--rose)}
+
+/* ─ DRESSING ROOM ─ */
+#dr{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);position:relative}
+#fbar{display:flex;align-items:center;gap:5px;padding:6px 12px;overflow-x:auto;flex-shrink:0;background:var(--surf);border-bottom:1px solid var(--bdr)}
+#fbar::-webkit-scrollbar{height:0}
+.fc{padding:3px 10px;border-radius:18px;border:1px solid var(--bdr);background:none;font-family:'Space Mono',monospace;font-size:6.8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;transition:all .2s var(--spring);flex-shrink:0}
+.fc:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.fc.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 3px 12px var(--rose-md)}
+.fsep{width:1px;height:13px;background:var(--bdr);flex-shrink:0;margin:0 2px}
+
+/* ─ ACCESSORY ROW ─ */
+#arow{display:flex;gap:5px;padding:5px 10px;overflow-x:auto;flex-shrink:0;background:var(--surf);border-bottom:1px solid var(--bdr);align-items:center}
+#arow::-webkit-scrollbar{height:0}
+.asl{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.aic{width:34px;height:34px;border-radius:var(--rsm);border:1px solid var(--bdr);background:var(--bg2);display:flex;align-items:center;justify-content:center;transition:all .22s var(--spring)}
+.aic svg{width:18px;height:18px;color:var(--ink3);transition:color .2s}
+.aic:hover{border-color:var(--gold);background:var(--gold-lt);transform:translateY(-2px);box-shadow:var(--shsm)}
+.aic:hover svg{color:var(--gold)}
+.aic.has{border-color:var(--gold);background:var(--gold-lt)}
+.aic.has svg{color:var(--gold)}
+.albl{font-family:'Space Mono',monospace;font-size:5.8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)}
+
+/* ─ STAGE ─ */
+#stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sg{position:absolute;inset:0;background-image:linear-gradient(var(--bdr) 1px,transparent 1px),linear-gradient(90deg,var(--bdr) 1px,transparent 1px);background-size:44px 44px;opacity:.3}
+.sf{position:absolute;bottom:72px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--bdr2) 30%,var(--bdr2) 70%,transparent)}
+.sl2{position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:56px;background:linear-gradient(var(--gold),transparent);opacity:.25}
+.sl2::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:90px;background:radial-gradient(ellipse,rgba(191,155,90,.07),transparent 70%)}
+/* Atelier blush glow */
+#stage::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 90%,rgba(196,104,122,.05),transparent 70%);pointer-events:none}
+
+#cwrap{position:relative;z-index:10;transition:transform .45s var(--spring)}
+#csvg{width:190px;height:auto;filter:drop-shadow(0 10px 30px rgba(28,18,8,.12));transition:all .4s var(--ease)}
+.clbl{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:var(--surf);border:1px solid var(--bdr);border-radius:18px;padding:3px 13px;white-space:nowrap;font-family:'Space Mono',monospace;font-size:6.8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4);box-shadow:var(--shsm);transition:all .3s var(--ease)}
+.sct{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;gap:4px}
+.scb{width:25px;height:25px;border-radius:var(--rsm);background:var(--surf);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink3);box-shadow:var(--shsm);transition:all .2s var(--spring)}
+.scb:hover{background:var(--rose-lt);border-color:var(--rose);color:var(--rose);transform:scale(1.1)}
+
+/* ─ RIGHT PANEL ─ */
+#pr{border-left:1px solid var(--bdr);display:flex;flex-direction:column;background:var(--surf)}
+.tbar{display:flex;border-bottom:1px solid var(--bdr);background:var(--bg2);flex-shrink:0;overflow-x:auto}
+.tbar::-webkit-scrollbar{height:0}
+.tab{padding:7px 9px;background:none;border:none;border-bottom:2px solid transparent;font-family:'Space Mono',monospace;font-size:6.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;transition:all .2s var(--ease);flex-shrink:0}
+.tab:hover{color:var(--ink2)}
+.tab.on{color:var(--rose);border-bottom-color:var(--rose);background:var(--surf)}
+.wsrch{padding:7px 10px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.wsrch input{width:100%;padding:5px 10px 5px 28px;border-radius:var(--rsm);border:1px solid var(--bdr);background:var(--bg2);font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--ink);outline:none;transition:all .2s var(--ease);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A89080' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:9px center}
+.wsrch input:focus{border-color:var(--rose);background-color:var(--surf)}
+.wsrch input::placeholder{color:var(--ink4)}
+.wc{flex:1;overflow-y:auto;padding:8px;mask-image:linear-gradient(to bottom,transparent 0,black 10px,black calc(100% - 10px),transparent 100%)}
+.wc::-webkit-scrollbar{width:2px}
+
+/* ─ WARDROBE ITEMS ─ */
+.cgh{display:flex;align-items:center;gap:7px;padding:6px 4px;border-bottom:1px solid var(--bdr);margin-bottom:5px}
+.cgh:hover .cgn{color:var(--rose)}
+.cgn{font-family:'Space Mono',monospace;font-size:6.8px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);flex:1;transition:color .2s}
+.cga{font-size:8px;color:var(--ink4);transition:transform .25s var(--ease)}
+.cga.o{transform:rotate(90deg)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.ci{border-radius:var(--r);border:1.5px solid var(--bdr);background:var(--bg2);overflow:hidden;transition:all .25s var(--spring);position:relative;animation:fadeUp .25s var(--ease) both}
+.ci::after{content:'✦';position:absolute;top:5px;right:6px;font-size:7px;color:var(--rose);opacity:0;transition:opacity .2s}
+.ci.on::after{opacity:1}
+.ci:hover{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 6px 20px var(--rose-md)}
+.ci.on{border-color:var(--rose);background:var(--rose-lt)}
+.cip{width:100%;aspect-ratio:3/4;background:var(--surf2);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.cip svg{transition:transform .3s var(--spring)}
+.ci:hover .cip svg{transform:scale(1.07)}
+/* Fabric shimmer overlay */
+.cip::after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.14) 0%,transparent 50%,rgba(255,255,255,.05) 100%);pointer-events:none}
+.cii{padding:5px 7px 7px}
+.cin{font-family:'Cormorant Garamond',serif;font-size:11.5px;font-weight:600;color:var(--ink);display:block;line-height:1.2}
+.cio{font-family:'Space Mono',monospace;font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-top:2px;display:block}
+
+/* ─ COLOUR STRIP ─ */
+#cs{padding:7px 10px;border-top:1px solid var(--bdr);flex-shrink:0;background:var(--surf)}
+.csl{font-family:'Space Mono',monospace;font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.csl span{color:var(--rose)}
+.cr{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.cd{width:16px;height:16px;border-radius:50%;border:2px solid transparent;transition:all .2s var(--spring);box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.cd:hover{transform:scale(1.28)}
+.cd.on{border-color:var(--ink);transform:scale(1.22)}
+.ccb{width:16px;height:16px;border-radius:50%;border:1.5px dashed var(--bdr2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink4);transition:all .2s var(--spring)}
+.ccb:hover{border-color:var(--rose);color:var(--rose);transform:scale(1.2)}
+#cci{display:none}
+
+/* ─ INFO PANEL ─ */
+#ip{border-top:1px solid var(--bdr);padding:9px 12px;flex-shrink:0;max-height:145px;overflow-y:auto;background:var(--bg2)}
+.ipt{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--ink);margin-bottom:3px}
+.ipb{font-family:'Cormorant Garamond',serif;font-size:11px;line-height:1.72;color:var(--ink3);font-style:italic}
+.iptgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.iptg{padding:2px 7px;border-radius:11px;background:var(--gold-lt);border:1px solid var(--gold);font-family:'Space Mono',monospace;font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+/* ─ MODALS ─ */
+.mo{position:fixed;inset:0;background:rgba(28,18,8,.55);backdrop-filter:blur(6px);z-index:8000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.mo.open{opacity:1;pointer-events:all}
+.md{background:var(--surf);border-radius:var(--r);border:1px solid var(--bdr);box-shadow:var(--shlg);width:min(490px,92vw);max-height:78vh;overflow-y:auto;transform:scale(.94) translateY(8px);transition:transform .3s var(--spring)}
+.mo.open .md{transform:scale(1) translateY(0)}
+.mdh{padding:13px 18px 9px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surf);z-index:2}
+.mdt{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;font-style:italic;color:var(--ink)}
+.mdc{background:none;border:none;font-size:15px;color:var(--ink4);width:25px;height:25px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.mdc:hover{background:var(--bg2);color:var(--ink)}
+.mdb{padding:14px 18px 18px}
+
+/* Accessory picker */
+.apg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.api{border:1px solid var(--bdr);border-radius:var(--r);background:var(--bg2);padding:9px 5px 7px;text-align:center;transition:all .25s var(--spring)}
+.api:hover{border-color:var(--gold);background:var(--gold-lt);transform:translateY(-2px);box-shadow:var(--shsm)}
+.api.on{border-color:var(--gold);background:var(--gold-lt)}
+.api svg{width:26px;height:26px;display:block;margin:0 auto 4px}
+.apn{font-family:'Space Mono',monospace;font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+
+/* Settings */
+.str{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--bdr)}
+.str:last-child{border-bottom:none}
+.sti span:first-child{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--ink);display:block}
+.sti span:last-child{font-family:'Cormorant Garamond',serif;font-size:10.5px;color:var(--ink4);font-style:italic}
+.tog{width:36px;height:19px;border-radius:10px;background:var(--bdr2);border:none;position:relative;transition:background .25s;flex-shrink:0}
+.tog.on{background:var(--rose)}
+.tog::after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s var(--spring);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tog.on::after{transform:translateX(17px)}
+.stsel{padding:5px 8px;border-radius:var(--rsm);border:1px solid var(--bdr);background:var(--bg2);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.08em;color:var(--ink2);outline:none}
+
+/* Buttons */
+.btnp{padding:9px 20px;border-radius:var(--rsm);background:var(--rose);border:none;color:#fff;font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;width:100%;margin-top:10px;transition:all .25s var(--spring)}
+.btnp:hover{background:#A85568;transform:translateY(-1px);box-shadow:0 4px 16px var(--rose-md)}
+.btns{padding:9px 20px;border-radius:var(--rsm);background:none;border:1px solid var(--bdr2);color:var(--ink3);font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;width:100%;margin-top:6px;transition:all .2s}
+.btns:hover{background:var(--bg2)}
+
+/* Camera */
+.cdrop{width:100%;aspect-ratio:4/3;border:2px dashed var(--bdr2);border-radius:var(--r);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;overflow:hidden;position:relative;transition:all .25s}
+.cdrop:hover{border-color:var(--rose);background:var(--rose-lt)}
+.cdrop img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.chint{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4)}
+
+/* Toast */
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(6px);background:var(--ink);color:var(--bg);padding:6px 18px;border-radius:18px;font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:all .3s var(--spring);z-index:7000;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Trademark */
+.tm{position:fixed;bottom:7px;left:12px;font-family:'Space Mono',monospace;font-size:6px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink4);opacity:.5;z-index:500;pointer-events:none}
+.tm em{color:var(--rose);font-style:normal}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9500;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.016'/%3E%3C/svg%3E");opacity:.7}
+
+/* Hover glow for selected item */
+.ci.on .cip{box-shadow:inset 0 0 20px rgba(196,104,122,.08)}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="curR"></div>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="wbg"></div><div class="wgrid"></div>
+  <div class="wlines"><div class="wline"></div><div class="wline"></div></div>
+  <div class="wload"><div class="wloadf"></div></div>
+  <div class="wc">
+    <p class="wey">Mohammed Buhari Presents</p>
+    <h1 class="wt">The Chronicle<em>Of Styles</em></h1>
+    <div class="wb"></div>
+    <p class="ws">A Global Fashion Studio · Where Every Culture Drapes Beautifully</p>
+    <button class="wen" onclick="enterApp()">Enter The Studio ✦</button>
+  </div>
+  <div class="wcr">© 2024 Mohammed Buhari · The Chronicle Of Styles ™ · All Rights Reserved</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-n">The Chronicle Of Styles</span>
+      <span class="brand-v">Studio ™</span>
+    </div>
+    <nav class="tnav">
+      <button class="tb on" onclick="navF(this,'all')">All</button>
+      <button class="tb" onclick="navF(this,'cultural')">Cultural</button>
+      <button class="tb" onclick="navF(this,'modern')">Modern</button>
+      <button class="tb" onclick="navF(this,'occasion')">Occasion</button>
+      <button class="tb" onclick="navF(this,'seasonal')">Seasonal</button>
+    </nav>
+    <div class="tacts">
+      <button class="ibt" title="Upload Outfit" onclick="openMo('mo-cam')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button class="ibt" title="Guide" onclick="openMo('mo-guide')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></button>
+      <button class="ibt" title="Toggle Dark" onclick="toggleDark()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="ibt" title="Settings" onclick="openMo('mo-set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="ws">
+    <!-- LEFT PANEL -->
+    <aside class="pan" id="pl">
+      <div class="ph"><span class="pht">Character Studio</span></div>
+      <div class="ps"><span class="sl">Complexion</span><div class="cxg" id="cxg"></div></div>
+      <div class="ps"><span class="sl">Body Type</span><div class="btg" id="btg"></div></div>
+      <div class="ps"><span class="sl">Proportions</span><div id="props"></div></div>
+      <div class="ps"><span class="sl">Hairstyle</span><div class="hg" id="hg"></div></div>
+      <div class="ps"><span class="sl">Art Style</span><div class="asg" id="asg"></div></div>
+    </aside>
+
+    <!-- CENTER -->
+    <section id="dr">
+      <div id="fbar">
+        <button class="fc on" onclick="catF(this,'all')">✦ All</button>
+        <div class="fsep"></div>
+        <button class="fc" onclick="catF(this,'nigerian')">🇳🇬 Nigerian</button>
+        <button class="fc" onclick="catF(this,'japanese')">🇯🇵 Japanese</button>
+        <button class="fc" onclick="catF(this,'chinese')">🇨🇳 Chinese</button>
+        <button class="fc" onclick="catF(this,'indian')">🇮🇳 Indian</button>
+        <button class="fc" onclick="catF(this,'korean')">🇰🇷 Korean</button>
+        <button class="fc" onclick="catF(this,'british')">🇬🇧 British</button>
+        <button class="fc" onclick="catF(this,'french')">🇫🇷 French</button>
+        <button class="fc" onclick="catF(this,'west-african')">🌍 W.African</button>
+        <button class="fc" onclick="catF(this,'middle-eastern')">🌙 M.Eastern</button>
+        <button class="fc" onclick="catF(this,'modern')">⚡ Modern</button>
+        <div class="fsep"></div>
+        <button class="fc" onclick="catF(this,'beach')">🏖 Beach</button>
+        <button class="fc" onclick="catF(this,'winter')">❄ Winter</button>
+        <button class="fc" onclick="catF(this,'dinner')">🥂 Dinner</button>
+        <button class="fc" onclick="catF(this,'summer')">☀ Summer</button>
+        <button class="fc" onclick="catF(this,'wedding')">💍 Wedding</button>
+        <button class="fc" onclick="catF(this,'casual')">✿ Casual</button>
+      </div>
+      <div id="arow"></div>
+      <div id="stage">
+        <div class="sg"></div><div class="sl2"></div><div class="sf"></div>
+        <div id="cwrap">
+          <svg id="csvg" viewBox="0 0 200 490" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sG" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" id="s1" stop-color="#D4A07A"/><stop offset="100%" id="s2" stop-color="#B87850"/></linearGradient>
+              <linearGradient id="sGd" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" id="s3" stop-color="#C89060"/><stop offset="100%" id="s4" stop-color="#A86840"/></linearGradient>
+              <linearGradient id="sGh" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0B090"/><stop offset="100%" stop-color="#C89060"/></linearGradient>
+              <filter id="fEd"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".25"/></filter>
+            </defs>
+            <!-- Ground -->
+            <ellipse id="gsh" cx="100" cy="476" rx="52" ry="8" fill="rgba(28,18,8,.09)"/>
+            <!-- Legs -->
+            <g id="cLegs">
+              <path id="legL" d="M82 330 Q78 380 74 430 Q73 450 75 475" stroke="url(#sG)" stroke-width="21" fill="none" stroke-linecap="round"/>
+              <path id="legR" d="M118 330 Q122 380 126 430 Q127 450 125 475" stroke="url(#sG)" stroke-width="21" fill="none" stroke-linecap="round"/>
+              <ellipse cx="75" cy="398" rx="5" ry="4" fill="url(#sGh)" opacity=".35" transform="rotate(-10,75,398)"/>
+              <ellipse cx="125" cy="398" rx="5" ry="4" fill="url(#sGh)" opacity=".35" transform="rotate(10,125,398)"/>
+            </g>
+            <!-- Feet -->
+            <g id="cFeet">
+              <ellipse id="fL" cx="73" cy="476" rx="13" ry="5" fill="url(#sG)" stroke="rgba(28,18,8,.1)" stroke-width=".8"/>
+              <ellipse id="fR" cx="127" cy="476" rx="13" ry="5" fill="url(#sG)" stroke="rgba(28,18,8,.1)" stroke-width=".8"/>
+            </g>
+            <!-- Outfit -->
+            <g id="outL"><path id="outM" d="M70 176 Q62 242 64 335 L136 335 Q138 242 130 176 Z" fill="#EDE5DC" stroke="rgba(28,18,8,.13)" stroke-width="1.2"/><path d="M76 205 Q74 258 76 318" stroke="rgba(28,18,8,.05)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+            <!-- Torso/Neck -->
+            <g id="cTorso"><path id="neck" d="M90 154 Q90 173 94 179 Q100 184 106 179 Q110 173 110 154 Z" fill="url(#sG)" stroke="rgba(28,18,8,.07)" stroke-width=".7"/><path d="M82 174 Q100 180 118 174" stroke="rgba(28,18,8,.1)" stroke-width=".7" fill="none"/></g>
+            <!-- Arms -->
+            <g id="cArms">
+              <path id="armL" d="M70 183 Q49 220 45 274" stroke="url(#sG)" stroke-width="17" fill="none" stroke-linecap="round"/>
+              <path id="armL2" d="M45 274 Q43 292 45 314" stroke="url(#sG)" stroke-width="13" fill="none" stroke-linecap="round"/>
+              <ellipse cx="53" cy="236" rx="4" ry="3" fill="url(#sGh)" opacity=".38" transform="rotate(-20,53,236)"/>
+              <path id="armR" d="M130 183 Q151 220 155 274" stroke="url(#sGd)" stroke-width="17" fill="none" stroke-linecap="round"/>
+              <path id="armR2" d="M155 274 Q157 292 155 314" stroke="url(#sGd)" stroke-width="13" fill="none" stroke-linecap="round"/>
+              <ellipse cx="147" cy="236" rx="4" ry="3" fill="url(#sGh)" opacity=".38" transform="rotate(20,147,236)"/>
+            </g>
+            <!-- Hands -->
+            <g id="cHands">
+              <ellipse cx="45" cy="318" rx="10" ry="9" fill="url(#sG)" stroke="rgba(28,18,8,.09)" stroke-width=".7"/>
+              <path d="M36 315 Q35 310 37 308" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M40 313 Q39 307 41 305" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M45 312 Q45 306 47 305" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M50 313 Q51 308 53 307" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="155" cy="318" rx="10" ry="9" fill="url(#sGd)" stroke="rgba(28,18,8,.09)" stroke-width=".7"/>
+              <path d="M164 315 Q165 310 163 308" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M160 313 Q161 307 159 305" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M155 312 Q155 306 153 305" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M150 313 Q149 308 147 307" stroke="url(#sGd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- Head -->
+            <g id="cHead"><ellipse id="head" cx="100" cy="100" rx="44" ry="50" fill="url(#sG)" stroke="rgba(28,18,8,.09)" stroke-width=".8"/><ellipse cx="73" cy="108" rx="10" ry="6" fill="rgba(196,104,122,.11)"/><ellipse cx="127" cy="108" rx="10" ry="6" fill="rgba(196,104,122,.11)"/><path d="M57 88 Q60 110 62 132" stroke="rgba(28,18,8,.06)" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+            <!-- Hair default -->
+            <g id="cHair"><path d="M56 74 Q60 28 100 20 Q140 28 144 74 Q148 48 140 30 Q122 6 100 4 Q78 6 60 30 Z" fill="#1A1008"/><path d="M144 76 Q162 140 154 208" stroke="#1A1008" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M56 76 Q38 118 46 194" stroke="#1A1008" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M80 28 Q100 18 118 24" stroke="#3A2818" stroke-width="4" fill="none" opacity=".45"/><path d="M82 34 Q100 26 116 30" stroke="rgba(255,255,255,.07)" stroke-width="3" fill="none"/></g>
+            <!-- Face -->
+            <g id="cFace">
+              <!-- Left eye -->
+              <ellipse cx="84" cy="97" rx="10" ry="11" fill="white" stroke="rgba(28,18,8,.65)" stroke-width=".9"/>
+              <ellipse cx="84" cy="98" rx="6.5" ry="7.5" fill="#2A1808"/>
+              <ellipse cx="84" cy="98" rx="3.5" ry="4" fill="#0A0604"/>
+              <circle cx="86" cy="95" r="2.2" fill="white" opacity=".9"/>
+              <path d="M74 88 L77 82" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M80 86 L81 80" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M86 86 L88 80" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M92 88 L95 83" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <!-- Right eye -->
+              <ellipse cx="116" cy="97" rx="10" ry="11" fill="white" stroke="rgba(28,18,8,.65)" stroke-width=".9"/>
+              <ellipse cx="116" cy="98" rx="6.5" ry="7.5" fill="#2A1808"/>
+              <ellipse cx="116" cy="98" rx="3.5" ry="4" fill="#0A0604"/>
+              <circle cx="118" cy="95" r="2.2" fill="white" opacity=".9"/>
+              <path d="M106 88 L103 82" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M112 86 L111 80" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M118 86 L119 80" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <path d="M124 88 L127 83" stroke="#1A1008" stroke-width="1" stroke-linecap="round"/>
+              <!-- Brows -->
+              <path id="brL" d="M72 82 Q84 76 96 82" stroke="#1A1008" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path id="brR" d="M104 82 Q116 76 128 82" stroke="#1A1008" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Nose -->
+              <path d="M96 112 Q100 120 104 112" stroke="#A07050" stroke-width="1.3" fill="none"/>
+              <path d="M93 118 Q100 123 107 118" stroke="rgba(28,18,8,.12)" stroke-width=".7" fill="none"/>
+              <!-- Lips -->
+              <path d="M86 132 Q93 127 100 130 Q107 127 114 132 Q107 138 100 138 Q93 138 86 132 Z" fill="#C04060"/>
+              <path d="M86 132 Q93 128 100 131 Q107 128 114 132" stroke="#A02840" stroke-width=".6" fill="none"/>
+              <path d="M86 132 Q100 142 114 132 Q107 146 100 146 Q93 146 86 132 Z" fill="#D45070"/>
+              <ellipse cx="100" cy="131" rx="5" ry="1.7" fill="rgba(255,255,255,.24)"/>
+            </g>
+            <!-- Accessory layers -->
+            <g id="agG"></g><g id="agE"></g><g id="agN"></g><g id="agH"></g><g id="agS"></g><g id="agBg"></g><g id="agBr"></g><g id="agR"></g>
+            <!-- Photo layer -->
+            <g id="photoL" opacity="0"></g>
+          </svg>
+          <div class="clbl" id="clbl">Select a look to begin</div>
+        </div>
+        <div class="sct">
+          <button class="scb" onclick="doZoom(1.12)">+</button>
+          <button class="scb" onclick="doZoom(.88)">−</button>
+          <button class="scb" onclick="doZoom(0)">⟳</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside id="pr" class="pan" style="display:flex;flex-direction:column">
+      <div class="tbar" id="tbar">
+        <button class="tab on" onclick="switchTab(this,'all')">All</button>
+        <button class="tab" onclick="switchTab(this,'tops')">Tops</button>
+        <button class="tab" onclick="switchTab(this,'dresses')">Dresses</button>
+        <button class="tab" onclick="switchTab(this,'bottoms')">Bottoms</button>
+        <button class="tab" onclick="switchTab(this,'sets')">Sets</button>
+        <button class="tab" onclick="switchTab(this,'traditional')">Traditional</button>
+      </div>
+      <div class="wsrch"><input type="text" id="wi" placeholder="Search attires, cultures, occasions…" oninput="doSearch(this.value)"/></div>
+      <div class="wc" id="wc"></div>
+      <div id="cs">
+        <div class="csl">Colour <span id="coln">Original</span></div>
+        <div class="cr" id="cr"></div>
+        <input type="color" id="cci" onchange="applyCC(this.value)"/>
+      </div>
+      <div id="ip">
+        <div class="ipt" id="ipt">Welcome to your Wardrobe</div>
+        <div class="ipb" id="ipb">Browse attires from across the globe. Select any garment to dress your character and read cultural heritage notes here.</div>
+        <div class="iptgs" id="iptgs"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- TRADEMARK -->
+<div class="tm">© <em>Mohammed Buhari</em> · The Chronicle Of Styles ™ · All Rights Reserved</div>
+
+<!-- MODALS -->
+<div class="mo" id="mo-set">
+  <div class="md">
+    <div class="mdh"><span class="mdt">Studio Settings</span><button class="mdc" onclick="closeMo('mo-set')">✕</button></div>
+    <div class="mdb">
+      <div class="str"><div class="sti"><span>Dark Mode</span><span>Switch to ink-black editorial theme</span></div><button class="tog" id="tdark" onclick="toggleDark()"></button></div>
+      <div class="str"><div class="sti"><span>Cultural Notes</span><span>Show heritage & occasion info panel</span></div><button class="tog on" id="tnotes" onclick="togSt(this,'notes')"></button></div>
+      <div class="str"><div class="sti"><span>Sketch Filter</span><span>Apply editorial illustration texture</span></div><button class="tog on" id="tsketch" onclick="togSt(this,'sketch')"></button></div>
+      <div class="str"><div class="sti"><span>Art Style</span><span>Character rendering style</span></div><select class="stsel" onchange="setAS(this.value)"><option value="editorial" selected>Editorial Sketch</option><option value="anime">Anime</option><option value="cartoon">Cartoon Bold</option><option value="minimal">Minimal Line</option></select></div>
+      <div class="str"><div class="sti"><span>Transition Speed</span><span>Clothing swap animation speed</span></div><select class="stsel"><option>Fast</option><option selected>Normal</option><option>Slow</option></select></div>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="mo-guide">
+  <div class="md">
+    <div class="mdh"><span class="mdt">Style Guide & Cultural Notes</span><button class="mdc" onclick="closeMo('mo-guide')">✕</button></div>
+    <div class="mdb" style="display:flex;flex-direction:column;gap:13px">
+      <div style="background:var(--rose-lt);border:1px solid var(--blush2);border-radius:var(--r);padding:10px 12px"><p style="font-family:'Cormorant Garamond',serif;font-size:12px;line-height:1.8;color:var(--ink2);font-style:italic">The Chronicle Of Styles celebrates the artistry of global fashion. Every garment carries the living history of its people — wear knowledge as proudly as the fabric.</p></div>
+      <div><div class="sl" style="margin-bottom:4px">🌍 Cultural Attires</div><p style="font-family:'Cormorant Garamond',serif;font-size:12px;line-height:1.8;color:var(--ink3);font-style:italic">Yoruba Iro & Buba, the Japanese Kimono, Indian Saree — these are living traditions, not costumes. Each is presented with full cultural respect and historical context.</p></div>
+      <div><div class="sl" style="margin-bottom:4px">🪡 Material Guide</div><p style="font-family:'Cormorant Garamond',serif;font-size:12px;line-height:1.8;color:var(--ink3);font-style:italic"><strong>Aso-oke</strong> — handwoven Nigerian, formal. <strong>Silk</strong> — lustrous, evening. <strong>Ankara/Kente</strong> — bold West African prints. <strong>Linen</strong> — breathable, summer. <strong>Brocade</strong> — ceremonial. <strong>Chiffon</strong> — sheer, flowing.</p></div>
+      <div><div class="sl" style="margin-bottom:4px">📍 Occasion Guide</div><p style="font-family:'Cormorant Garamond',serif;font-size:12px;line-height:1.8;color:var(--ink3);font-style:italic"><strong>Dinner</strong> — structured, rich fabrics. <strong>Beach/Summer</strong> — light, easy. <strong>Ceremony</strong> — traditional is always most correct. <strong>Modern casual</strong> — personal expression only.</p></div>
+      <div><div class="sl" style="margin-bottom:4px">📷 Camera Feature</div><p style="font-family:'Cormorant Garamond',serif;font-size:12px;line-height:1.8;color:var(--ink3);font-style:italic">Upload your own outfit. An editorial sketch filter processes it locally in your browser — nothing leaves your device.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="mo-cam">
+  <div class="md">
+    <div class="mdh"><span class="mdt">Upload Your Outfit</span><button class="mdc" onclick="closeMo('mo-cam')">✕</button></div>
+    <div class="mdb">
+      <div class="cdrop" id="cdrop" onclick="document.getElementById('pinp').click()">
+        <img id="cimg" style="display:none"/>
+        <div id="cph"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--ink4)"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="chint">Tap to upload outfit photo</span><span style="font-family:'Cormorant Garamond',serif;font-size:10px;color:var(--ink4);font-style:italic">Processed locally · Never uploaded</span></div>
+      </div>
+      <input type="file" id="pinp" accept="image/*" onchange="loadPhoto(this)"/>
+      <button class="btnp" onclick="applyPhoto()">✦ Apply Editorial Filter to Character</button>
+      <button class="btns" onclick="clearPhoto()">Remove Photo</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="mo-acc">
+  <div class="md">
+    <div class="mdh"><span class="mdt" id="accMT">Choose Accessory</span><button class="mdc" onclick="closeMo('mo-acc')">✕</button></div>
+    <div class="mdb"><div class="apg" id="apg"></div></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+'use strict';
+// ─────────────────────────────────────
+// CURSOR
+// ─────────────────────────────────────
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,cx2=0,cy2=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function anim(){curR.style.left=(cx2+=(mx-cx2)*.14)+'px';curR.style.top=(cy2+=(my-cy2)*.14)+'px';requestAnimationFrame(anim)})();
+document.addEventListener('mousedown',()=>{cur.style.width='12px';cur.style.height='12px'});
+document.addEventListener('mouseup',()=>{cur.style.width='8px';cur.style.height='8px'});
+
+// ─────────────────────────────────────
+// WELCOME
+// ─────────────────────────────────────
+function enterApp(){
+  const w=document.getElementById('welcome');
+  w.classList.add('exit');
+  setTimeout(()=>{w.style.display='none';document.getElementById('app').classList.add('vis')},680);
+}
+
+// ─────────────────────────────────────
+// STATE
+// ─────────────────────────────────────
+const S={
+  cx:3,bt:'hourglass',
+  height:3,waist:3,hip:3,bust:3,
+  hair:'long-wavy',as:'editorial',
+  item:null,col:null,
+  cat:'all',tab:'all',q:'',
+  acc:{glasses:null,hat:null,earrings:null,necklace:null,bracelet:null,ring:null,shoes:null,bag:null},
+  dark:false,zoom:1,photoURL:null,accType:null
+};
+
+// ─────────────────────────────────────
+// COMPLEXIONS
+// ─────────────────────────────────────
+const CX=[
+  {id:1,n:'Porcelain',l:'#F5DEC8',d:'#E0C4A8'},
+  {id:2,n:'Ivory',l:'#EECDA0',d:'#D4B082'},
+  {id:3,n:'Sand',l:'#D4A07A',d:'#B87850'},
+  {id:4,n:'Golden',l:'#C28040',d:'#A06028'},
+  {id:5,n:'Caramel',l:'#B06830',d:'#905018'},
+  {id:6,n:'Tawny',l:'#8A4820',d:'#6A3010'},
+  {id:7,n:'Mocha',l:'#6A3018',d:'#4A2010'},
+  {id:8,n:'Espresso',l:'#3A1808',d:'#201008'},
+  {id:9,n:'Warm Tan',l:'#C49068',d:'#A47048'},
+  {id:10,n:'Olive',l:'#B09060',d:'#907040'}
+];
+
+// ─────────────────────────────────────
+// BODY TYPES
+// ─────────────────────────────────────
+const BT=[
+  {id:'slim',n:'Slim',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="5" ry="5.5" fill="#C4687A" opacity=".7"/><path d="M13 12 Q10 18 11 24 Q13 28 16 28 Q19 28 21 24 Q22 18 19 12Z" fill="#C4687A" opacity=".5"/><path d="M11 24 Q9 33 10 44" stroke="#C4687A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M21 24 Q23 33 22 44" stroke="#C4687A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></svg>`},
+  {id:'petite',n:'Petite',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="5.5" ry="5.5" fill="#C4687A" opacity=".7"/><path d="M12 12 Q9 17 10 22 Q12 26 16 27 Q20 26 22 22 Q23 17 20 12Z" fill="#C4687A" opacity=".5"/><path d="M10 22 Q8 30 9 40" stroke="#C4687A" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M22 22 Q24 30 23 40" stroke="#C4687A" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`},
+  {id:'hourglass',n:'Hourglass',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="6" ry="5.5" fill="#C4687A" opacity=".7"/><path d="M10 12 Q7 17 9 21 Q12 25 16 25.5 Q20 25 23 21 Q25 17 22 12Z" fill="#C4687A" opacity=".55"/><path d="M9 21 Q6 27 8 30 Q11 34 16 35 Q21 34 24 30 Q26 27 23 21" fill="#C4687A" opacity=".45"/><path d="M8 30 Q7 37 8 44" stroke="#C4687A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M24 30 Q25 37 24 44" stroke="#C4687A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`},
+  {id:'pear',n:'Pear',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="5" ry="5" fill="#C4687A" opacity=".7"/><path d="M13 12 Q11 17 12 21 Q13 24 16 25 Q19 24 20 21 Q21 17 19 12Z" fill="#C4687A" opacity=".5"/><path d="M12 21 Q8 28 8 32 Q9 38 16 39 Q23 38 24 32 Q24 28 20 21" fill="#C4687A" opacity=".5"/><path d="M8 34 Q7 39 8 44" stroke="#C4687A" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M24 34 Q25 39 24 44" stroke="#C4687A" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`},
+  {id:'athletic',n:'Athletic',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="5.5" ry="5.5" fill="#C4687A" opacity=".7"/><path d="M10 12 Q8 17 9 22 Q11 26 16 27 Q21 26 23 22 Q24 17 22 12Z" fill="#C4687A" opacity=".55"/><path d="M9 22 Q7 29 8 35 Q10 38 16 39 Q22 38 24 35 Q25 29 23 22" fill="#C4687A" opacity=".45"/><path d="M8 35 Q7 40 8 44" stroke="#C4687A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M24 35 Q25 40 24 44" stroke="#C4687A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></svg>`},
+  {id:'plus',n:'Plus/Curvy',svg:`<svg viewBox="0 0 32 46" fill="none"><ellipse cx="16" cy="7" rx="6.5" ry="6" fill="#C4687A" opacity=".7"/><path d="M9 12 Q5 18 6 24 Q8 28 16 30 Q24 28 26 24 Q27 18 23 12Z" fill="#C4687A" opacity=".55"/><path d="M6 24 Q4 31 5 36 Q8 41 16 42 Q24 41 27 36 Q28 31 26 24" fill="#C4687A" opacity=".5"/><path d="M5 37 Q4 41 5 44" stroke="#C4687A" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/><path d="M27 37 Q28 41 27 44" stroke="#C4687A" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></svg>`}
+];
+
+// ─────────────────────────────────────
+// HAIRSTYLES
+// ─────────────────────────────────────
+const HR=[
+  {id:'long-wavy',n:'Long Wavy',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="8" rx="7" ry="7" fill="#1A1008"/><path d="M7 12 Q4 17 5 23 Q6 27 8 27" stroke="#1A1008" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M21 12 Q24 17 23 23 Q22 27 20 27" stroke="#1A1008" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M5 23 Q6 25 5 27" stroke="#1A1008" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M23 23 Q22 25 23 27" stroke="#1A1008" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 8 Q14 5 19 7" stroke="rgba(255,255,255,.2)" stroke-width="1.5" fill="none"/></svg>`,
+   apply:`<path d="M56 74 Q60 28 100 20 Q140 28 144 74 Q148 48 140 30 Q122 6 100 4 Q78 6 60 30Z" fill="#1A1008"/><path d="M144 76 Q162 140 154 210" stroke="#1A1008" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M56 76 Q38 118 46 195" stroke="#1A1008" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M80 28 Q100 18 118 24" stroke="#3A2818" stroke-width="4" fill="none" opacity=".45"/>`},
+  {id:'afro',n:'Afro',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="13" rx="13" ry="12" fill="#1A1008"/><ellipse cx="14" cy="13" rx="10" ry="9" fill="#2A1808"/><path d="M6 10 Q8 7 11 9" stroke="#3A2818" stroke-width="1.2" fill="none"/><path d="M18 8 Q21 7 23 10" stroke="#3A2818" stroke-width="1.2" fill="none"/><path d="M3 16 Q4 19 3 22" stroke="#1A1808" stroke-width="2.5" fill="none"/><path d="M25 16 Q24 19 25 22" stroke="#1A1808" stroke-width="2.5" fill="none"/></svg>`,
+   apply:`<ellipse cx="100" cy="76" rx="64" ry="60" fill="#1A1008"/><ellipse cx="100" cy="76" rx="57" ry="53" fill="#2A1808"/><path d="M40 58 Q48 46 60 54" stroke="#3A2818" stroke-width="2" fill="none"/><path d="M140 54 Q152 46 160 58" stroke="#3A2818" stroke-width="2" fill="none"/><path d="M36 80 Q34 92 36 108" stroke="#1A1008" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M164 80 Q166 92 164 108" stroke="#1A1008" stroke-width="10" fill="none" stroke-linecap="round"/>`},
+  {id:'braids',n:'Braids',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="7" rx="7" ry="6.5" fill="#1A1008"/><line x1="9" y1="12" x2="7" y2="27" stroke="#1A1008" stroke-width="3.5" stroke-linecap="round"/><line x1="9.5" y1="14" x2="7.5" y2="27" stroke="#2A1808" stroke-width="1" stroke-dasharray="2 2"/><line x1="14" y1="12" x2="14" y2="27" stroke="#1A1008" stroke-width="3.5" stroke-linecap="round"/><line x1="14" y1="14" x2="14" y2="27" stroke="#2A1808" stroke-width="1" stroke-dasharray="2 2"/><line x1="19" y1="12" x2="21" y2="27" stroke="#1A1008" stroke-width="3.5" stroke-linecap="round"/><line x1="18.5" y1="14" x2="20.5" y2="27" stroke="#2A1808" stroke-width="1" stroke-dasharray="2 2"/></svg>`,
+   apply:`<path d="M56 72 Q60 30 100 22 Q140 30 144 72" fill="#1A1008"/><path d="M56 74 Q38 120 42 195" stroke="#1A1008" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M56 74 Q36 120 40 195" stroke="#2A1808" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M144 74 Q162 120 158 195" stroke="#1A1008" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M144 74 Q164 120 160 195" stroke="#2A1808" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M86 24 Q86 200 84 200" stroke="#1A1008" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M100 22 Q100 200 100 200" stroke="#1A1008" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M114 24 Q114 200 116 200" stroke="#1A1008" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M86 30 Q86 198 84 198" stroke="#2A1808" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><path d="M100 28 Q100 198 100 198" stroke="#2A1808" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><path d="M114 30 Q114 198 116 198" stroke="#2A1808" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>`},
+  {id:'bun',n:'Top Bun',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="11" rx="7" ry="7" fill="#1A1008"/><ellipse cx="14" cy="5" rx="6" ry="5" fill="#1A1008"/><circle cx="14" cy="4" r="3.5" fill="#2A1808"/><circle cx="14" cy="4" r="1.8" fill="#3A2818"/><path d="M7 14 Q5 18 6 24" stroke="#1A1008" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M21 14 Q23 18 22 24" stroke="#1A1008" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M58 78 Q60 40 100 32 Q140 40 142 78 Q145 55 138 38 Q120 14 100 12 Q80 14 62 38Z" fill="#1A1008"/><ellipse cx="100" cy="34" rx="24" ry="20" fill="#1A1008"/><circle cx="100" cy="26" r="16" fill="#2A1808"/><circle cx="100" cy="24" r="8" fill="#3A2818"/><path d="M94 18 Q100 14 106 18" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/>`},
+  {id:'bob',n:'Bob Cut',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><path d="M7 10 Q7 5 14 4 Q21 5 21 10 L21 20 Q20 24 14 25 Q8 24 7 20Z" fill="#1A1008"/><path d="M7 14 Q5 16 5 20 Q6 23 7 24" stroke="#1A1008" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M21 14 Q23 16 23 20 Q22 23 21 24" stroke="#1A1008" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M56 74 Q58 32 100 26 Q142 32 144 74 Q146 50 140 34 Q122 10 100 8 Q78 10 60 34Z" fill="#1A1008"/><path d="M56 76 Q50 120 56 178 Q64 188 78 183" stroke="#1A1008" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M144 76 Q150 120 144 178 Q136 188 122 183" stroke="#1A1008" stroke-width="24" fill="none" stroke-linecap="round"/>`},
+  {id:'pixie',n:'Pixie',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><path d="M7 12 Q7 5 14 4 Q21 5 21 12 L20 17 Q17 20 14 20 Q11 20 8 17Z" fill="#1A1008"/><path d="M7 14 Q5 13 5 12" stroke="#1A1008" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 6 Q14 3 18 5" stroke="#1A1008" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M58 82 Q58 44 100 36 Q142 44 142 82 Q145 60 138 44 Q120 20 100 18 Q80 20 62 44Z" fill="#1A1008"/><path d="M58 84 Q50 105 54 138" stroke="#1A1008" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M78 38 Q100 28 120 36" stroke="#1A1008" stroke-width="10" fill="none" stroke-linecap="round"/>`},
+  {id:'locs',n:'Locs',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="7" rx="7" ry="6.5" fill="#1A1008"/><path d="M7 12 Q5 18 6 27" stroke="#2A1808" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M7 12 Q5 18 6 27" stroke="#1A1008" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2"/><path d="M11 12 Q10 20 11 27" stroke="#2A1808" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 12 Q14 20 14 27" stroke="#2A1808" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 12 Q18 20 17 27" stroke="#2A1808" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M21 12 Q23 18 22 27" stroke="#2A1808" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M56 72 Q60 30 100 22 Q140 30 144 72" fill="#1A1008"/><path d="M56 74 Q38 125 42 200" stroke="#2A1808" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M63 76 Q46 122 50 198" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M75 25 Q74 200 73 200" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 23 Q88 200 87 200" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 22 Q100 200 100 200" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M112 23 Q112 200 113 200" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M125 25 Q126 200 127 200" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M137 76 Q154 122 150 198" stroke="#2A1808" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M144 74 Q162 125 158 200" stroke="#2A1808" stroke-width="8" fill="none" stroke-linecap="round"/>`},
+  {id:'ponytail',n:'Ponytail',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><path d="M7 10 Q7 4 14 3 Q21 4 21 10 L21 16 Q18 20 14 21 Q10 20 7 16Z" fill="#1A1008"/><path d="M20 6 Q26 5 27 12 Q28 20 24 26" stroke="#1A1008" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M21 7 Q26 6 27 12" stroke="#2A1808" stroke-width="2" fill="none"/></svg>`,
+   apply:`<path d="M58 80 Q58 38 100 30 Q142 38 142 80 Q145 58 138 42 Q120 18 100 16 Q80 18 62 42Z" fill="#1A1008"/><path d="M138 44 Q158 32 165 50 Q172 70 162 110 Q158 130 150 150" stroke="#1A1008" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M140 46 Q158 35 164 52" stroke="#2A1808" stroke-width="4" fill="none"/>`},
+  {id:'cornrows',n:'Cornrows',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><path d="M7 10 Q7 4 14 3 Q21 4 21 10 L21 18 Q14 20 7 18Z" fill="#2A1808"/><line x1="10" y1="5" x2="9" y2="19" stroke="#1A1008" stroke-width="2.5" stroke-linecap="round"/><line x1="14" y1="4" x2="14" y2="19" stroke="#1A1008" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="5" x2="19" y2="19" stroke="#1A1008" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M58 80 Q58 38 100 30 Q142 38 142 80 Q145 55 138 38 Q120 14 100 12 Q80 14 62 38Z" fill="#2A1808"/><line x1="76" y1="34" x2="74" y2="182" stroke="#1A1008" stroke-width="6" stroke-linecap="round"/><line x1="88" y1="30" x2="87" y2="182" stroke="#1A1008" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="28" x2="100" y2="182" stroke="#1A1008" stroke-width="6" stroke-linecap="round"/><line x1="112" y1="30" x2="113" y2="182" stroke="#1A1008" stroke-width="6" stroke-linecap="round"/><line x1="124" y1="34" x2="126" y2="182" stroke="#1A1008" stroke-width="6" stroke-linecap="round"/>`},
+  {id:'half-up',n:'Half-Up',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="10" rx="8" ry="8" fill="#1A1008"/><ellipse cx="21" cy="6" rx="5" ry="4.5" fill="#1A1008"/><circle cx="21" cy="5" r="3" fill="#2A1808"/><path d="M6 15 Q4 18 5 23" stroke="#1A1008" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22 15 Q24 18 23 23" stroke="#1A1008" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+   apply:`<path d="M56 74 Q58 34 100 26 Q142 34 144 74" fill="#1A1008"/><path d="M144 76 Q162 135 156 205" stroke="#1A1008" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M56 76 Q38 118 44 188" stroke="#1A1008" stroke-width="15" fill="none" stroke-linecap="round"/><ellipse cx="136" cy="44" rx="18" ry="15" fill="#1A1008"/><circle cx="136" cy="38" r="10" fill="#2A1808"/>`},
+  {id:'straight',n:'Straight',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="7" rx="7" ry="6.5" fill="#1A1008"/><path d="M7 12 Q7 18 7 27" stroke="#1A1008" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M14 12 Q14 18 14 27" stroke="#1A1008" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M21 12 Q21 18 21 27" stroke="#1A1008" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M9 6 Q14 3 19 5" stroke="rgba(255,255,255,.15)" stroke-width="2" fill="none"/></svg>`,
+   apply:`<path d="M56 72 Q60 28 100 20 Q140 28 144 72" fill="#1A1008"/><path d="M56 74 Q56 140 56 210" stroke="#1A1008" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M144 74 Q144 140 144 210" stroke="#1A1008" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M78 26 Q100 18 120 24" stroke="rgba(255,255,255,.09)" stroke-width="3" fill="none"/>`},
+  {id:'curly',n:'Curly',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="9" rx="9" ry="9" fill="#1A1008"/><circle cx="5" cy="16" r="5" fill="#1A1008"/><circle cx="23" cy="16" r="5" fill="#1A1008"/><circle cx="8" cy="23" r="4" fill="#1A1008"/><circle cx="20" cy="23" r="4" fill="#1A1008"/></svg>`,
+   apply:`<path d="M56 72 Q58 32 100 24 Q142 32 144 72" fill="#1A1008"/><circle cx="38" cy="96" r="20" fill="#1A1008"/><circle cx="162" cy="96" r="20" fill="#1A1008"/><circle cx="34" cy="128" r="18" fill="#1A1008"/><circle cx="166" cy="128" r="18" fill="#1A1008"/><circle cx="40" cy="158" r="16" fill="#1A1008"/><circle cx="160" cy="158" r="16" fill="#1A1008"/>`},
+  {id:'turban',n:'Turban',
+   icon:`<svg viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="11" rx="8" ry="8" fill="#1A1008"/><path d="M6 11 Q7 4 14 2 Q21 4 22 11 Q23 6 20 3 Q14 0 14 0 Q14 0 8 3 Q5 6 6 11Z" fill="#BF9B5A"/><path d="M6 12 Q7 6 14 4 Q21 6 22 12" stroke="rgba(28,18,8,.3)" stroke-width="1.5" fill="none"/><circle cx="14" cy="3" r="2.5" fill="#C4687A"/></svg>`,
+   apply:`<path d="M56 76 Q58 38 100 30 Q142 38 144 76 Q146 50 138 34 Q120 10 100 8 Q80 10 62 34Z" fill="#BF9B5A"/><path d="M58 64 Q70 50 100 46 Q130 50 142 64" stroke="rgba(28,18,8,.2)" stroke-width="2" fill="none"/><circle cx="100" cy="32" r="8" fill="#C4687A"/><circle cx="100" cy="31" r="4" fill="#D47888"/>`}
+];
+
+// ─────────────────────────────────────
+// ACCESSORIES
+// ─────────────────────────────────────
+const AC={
+  glasses:[
+    {id:'none',n:'None',charSVG:'',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><line x1="2" y1="12" x2="3" y2="12"/><line x1="11" y1="12" x2="13" y2="12"/><line x1="21" y1="12" x2="22" y2="12"/></svg>`},
+    {id:'cat-eye',n:'Cat Eye',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 Q5 8 9 9 Q13 8 14 12 Q13 16 9 15 Q5 16 2 12Z"/><path d="M14 12 Q17 7 21 8 Q24 9 24 12 Q22 16 18 15 Q15 16 14 12Z"/></svg>`,
+     charSVG:`<path d="M58 90 Q62 84 70 85 Q78 84 80 90 Q78 96 70 95 Q62 96 58 90Z" stroke="#1A1008" stroke-width="1.5" fill="rgba(200,220,240,.12)"/><path d="M80 90 Q84 84 92 85 Q100 84 102 90 Q100 96 92 95 Q84 96 80 90Z" stroke="#1A1008" stroke-width="1.5" fill="rgba(200,220,240,.12)"/><line x1="46" y1="90" x2="58" y2="90" stroke="#1A1008" stroke-width="1.2"/><line x1="102" y1="90" x2="114" y2="90" stroke="#1A1008" stroke-width="1.2"/><line x1="80" y1="90" x2="80" y2="90" stroke="#1A1008" stroke-width="1"/>`},
+    {id:'round',n:'Round',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="12" r="5"/><circle cx="17" cy="12" r="5"/><line x1="1" y1="12" x2="2" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="22" y1="12" x2="23" y2="12"/></svg>`,
+     charSVG:`<circle cx="68" cy="90" r="10" stroke="#8A6030" stroke-width="1.8" fill="rgba(200,220,200,.1)"/><circle cx="92" cy="90" r="10" stroke="#8A6030" stroke-width="1.8" fill="rgba(200,220,200,.1)"/><line x1="46" y1="90" x2="58" y2="90" stroke="#8A6030" stroke-width="1.4"/><line x1="102" y1="90" x2="114" y2="90" stroke="#8A6030" stroke-width="1.4"/><line x1="78" y1="90" x2="82" y2="90" stroke="#8A6030" stroke-width="1.2"/>`},
+    {id:'wayfarer',n:'Wayfarer',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="9" width="9" height="6" rx="2"/><rect x="14" y="9" width="9" height="6" rx="2"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`,
+     charSVG:`<rect x="56" y="83" width="22" height="14" rx="4" stroke="#1A1008" stroke-width="1.8" fill="rgba(28,18,8,.18)"/><rect x="82" y="83" width="22" height="14" rx="4" stroke="#1A1008" stroke-width="1.8" fill="rgba(28,18,8,.18)"/><line x1="46" y1="90" x2="56" y2="90" stroke="#1A1008" stroke-width="1.5"/><line x1="104" y1="90" x2="114" y2="90" stroke="#1A1008" stroke-width="1.5"/><line x1="78" y1="90" x2="82" y2="90" stroke="#1A1008" stroke-width="1.3"/>`},
+    {id:'oversized',n:'Oversized',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="0" y="8" width="11" height="8" rx="3"/><rect x="13" y="8" width="11" height="8" rx="3"/><line x1="11" y1="12" x2="13" y2="12"/></svg>`,
+     charSVG:`<rect x="48" y="81" width="30" height="18" rx="6" stroke="#3D4A5C" stroke-width="1.8" fill="rgba(61,74,92,.12)"/><rect x="82" y="81" width="30" height="18" rx="6" stroke="#3D4A5C" stroke-width="1.8" fill="rgba(61,74,92,.12)"/><line x1="38" y1="90" x2="48" y2="90" stroke="#3D4A5C" stroke-width="1.5"/><line x1="112" y1="90" x2="122" y2="90" stroke="#3D4A5C" stroke-width="1.5"/><line x1="78" y1="90" x2="82" y2="90" stroke="#3D4A5C" stroke-width="1.2"/>`}
+  ],
+  hat:[
+    {id:'none',n:'None',charSVG:'',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20h18"/><path d="M12 4v8"/><path d="M8 8l4-4 4 4"/></svg>`},
+    {id:'beret',n:'Beret',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="9" rx="9" ry="7"/><ellipse cx="12" cy="15" rx="9" ry="2"/><circle cx="17" cy="5" r="1.5" fill="currentColor"/></svg>`,
+     charSVG:`<ellipse cx="100" cy="54" rx="48" ry="18" fill="#3A2818"/><ellipse cx="100" cy="46" rx="34" ry="24" fill="#2A1808"/><path d="M84 40 Q100 35 115 40" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>`},
+    {id:'cap',n:'Baseball Cap',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18"/><path d="M5 12 Q5 5 12 4 Q19 5 19 12"/><path d="M3 12 Q1 12 1 14 Q1 16 5 16"/></svg>`,
+     charSVG:`<path d="M56 70 Q58 38 100 30 Q142 38 144 70 L144 78 Q100 86 56 78Z" fill="#1A3A60"/><path d="M56 78 Q46 80 40 78 L48 70 Q56 72 56 78Z" fill="#1A3A60"/><line x1="60" y1="75" x2="140" y2="75" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>`},
+    {id:'wide-brim',n:'Wide Brim',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="15" rx="11" ry="3"/><path d="M5 15 Q5 7 12 6 Q19 7 19 15"/></svg>`,
+     charSVG:`<ellipse cx="100" cy="70" rx="66" ry="12" fill="#5A3820" stroke="rgba(28,18,8,.25)" stroke-width="1"/><path d="M56 62 Q58 34 100 28 Q142 34 144 62 L144 72 Q100 76 56 72Z" fill="#4A2818"/><path d="M60 60 Q100 54 140 60" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>`},
+    {id:'turban-hat',n:'Turban',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 Q4 5 12 4 Q20 5 20 12 Q20 17 12 18 Q4 17 4 12Z"/><path d="M4 12 Q8 9 12 10 Q16 9 20 12"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg>`,
+     charSVG:`<path d="M56 70 Q58 40 100 32 Q142 40 144 70 Q145 52 138 38 Q120 16 100 14 Q80 16 62 38Z" fill="#BF9B5A"/><path d="M58 72 Q62 50 100 44 Q138 50 142 72" stroke="rgba(28,18,8,.2)" stroke-width="2" fill="none"/><circle cx="100" cy="34" r="6" fill="#C4687A"/><circle cx="100" cy="33" r="3.5" fill="#D47888"/>`},
+    {id:'headband',n:'Headband',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 14 Q8 8 12 8 Q16 8 20 14"/><path d="M6 18 Q8 12 12 12 Q16 12 18 18"/></svg>`,
+     charSVG:`<path d="M60 64 Q80 52 100 50 Q120 52 140 64" stroke="#8A3060" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="100" cy="50" r="5" fill="#C4687A"/>`}
+  ],
+  earrings:[
+    {id:'none',n:'None',charSVG:'',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/><line x1="8" y1="8" x2="8" y2="18"/><line x1="16" y1="8" x2="16" y2="18"/></svg>`},
+    {id:'hoops',n:'Hoops',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="#BF9B5A" stroke-width="2.5"><circle cx="7" cy="15" r="6"/><circle cx="17" cy="15" r="6"/><circle cx="7" cy="6" r="2" fill="#BF9B5A"/><circle cx="17" cy="6" r="2" fill="#BF9B5A"/></svg>`,
+     charSVG:`<circle cx="54" cy="114" r="10" stroke="#BF9B5A" stroke-width="2.5" fill="none"/><circle cx="54" cy="104" r="2.5" fill="#BF9B5A"/><circle cx="146" cy="114" r="10" stroke="#BF9B5A" stroke-width="2.5" fill="none"/><circle cx="146" cy="104" r="2.5" fill="#BF9B5A"/>`},
+    {id:'studs',n:'Studs',
+     icon:`<svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="10" r="1.8" fill="#BF9B5A"/><circle cx="17" cy="10" r="1.8" fill="#BF9B5A"/></svg>`,
+     charSVG:`<circle cx="54" cy="106" r="4.5" fill="#BF9B5A" stroke="rgba(28,18,8,.2)" stroke-width=".5"/><circle cx="53" cy="105" r="1.5" fill="rgba(255,255,255,.5)"/><circle cx="146" cy="106" r="4.5" fill="#BF9B5A" stroke="rgba(28,18,8,.2)" stroke-width=".5"/><circle cx="145" cy="105" r="1.5" fill="rgba(255,255,255,.5)"/>`},
+    {id:'drops',n:'Drop',
+     icon:`<svg viewBox="0 0 24 24" fill="none"><circle cx="7" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/><line x1="7" y1="9.5" x2="7" y2="15" stroke="currentColor" stroke-width="1.5"/><ellipse cx="7" cy="18" rx="3" ry="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/><line x1="17" y1="9.5" x2="17" y2="15" stroke="currentColor" stroke-width="1.5"/><ellipse cx="17" cy="18" rx="3" ry="4" stroke="currentColor" stroke-width="1.5"/></svg>`,
+     charSVG:`<circle cx="54" cy="104" r="3" fill="#BF9B5A"/><line x1="54" y1="107" x2="54" y2="118" stroke="#BF9B5A" stroke-width="1.5"/><ellipse cx="54" cy="123" rx="4" ry="6" fill="#BF9B5A"/><circle cx="146" cy="104" r="3" fill="#BF9B5A"/><line x1="146" y1="107" x2="146" y2="118" stroke="#BF9B5A" stroke-width="1.5"/><ellipse cx="146" cy="123" rx="4" ry="6" fill="#BF9B5A"/>`},
+    {id:'chandeliers',n:'Chandelier',
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="5" r="2"/><line x1="7" y1="7" x2="7" y2="10"/><line x1="4" y1="10" x2="10" y2="10"/><line x1="4" y1="10" x2="3" y2="16"/><line x1="7" y1="10" x2="7" y2="16"/><line x1="10" y1="10" x2="11" y2="16"/><circle cx="3" cy="17.5" r="1.5"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="11" cy="17.5" r="1.5"/><circle cx="17" cy="5" r="2"/><line x1="17" y1="7" x2="17" y2="10"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="10" x2="13" y2="16"/><line x1="17" y1="10" x2="17" y2="16"/><line x1="20" y1="10" x2="21" y2="16"/><circle cx="13" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/><circle cx="21" cy="17.5" r="1.5"/></svg>`,
+     charSVG:`<circle cx="54" cy="104" r="2.5" fill="#BF9B5A"/><line x1="54" y1="106" x2="54" y2="110" stroke="#BF9B5A" stroke-width="1.5"/><line x1="49" y1="110" x2="59" y2="110" stroke="#BF9B5A" stroke-width="1"/><line x1="49" y1="110" x2="47" y2="118" stroke="#BF9B5A" stroke-width="1"/><line x1="54" y1="110" x2="54" y2="118" stroke="#BF9B5A" stroke-width="1"/><line x1="59" y1="110" x2="61" y2="118" stroke="#BF9B5A" stroke-width="1"/><circle cx="47" cy="120" r="2" fill="#BF9B5A"/><circle cx="54" cy="120" r="2" fill="#BF9B5A"/><circle cx="61" cy="120" r="2" fill="#BF9B5A"/><circle cx="146" cy="104" r="2.5" fill="#BF9B5A"/><line x1="146" y1="106" x2="146" y2="110" stroke="#BF9B5A" stroke-width="1.5"/><line x1="141" y1="110" x2="151" y2="110" stroke="#BF9B5A" stroke-width="1"/><line x1="141" y1="110" x2="139" y2="118" stroke="#BF9B5A" stroke-width="1"/><line x1="146" y1="110" x2="146" y2="118" stroke="#BF9B5A" stroke-width="1"/><line x1="151" y1="110" x2="153" y2="118" stroke="#BF9B5A" stroke-width="1"/><circle cx="139" cy="120" r="2" fill="#BF9B5A"/><circle cx="146" cy="120" r="2" fill="#BF9B5A"/><circle cx="153" cy="120" r="2" fill="#BF9B5A"/>`}
+  ],
+  necklace:[
+    {id:'none',n:'None',charSVG:'',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8 Q12 18 19 8"/><circle cx="12" cy="19" r="2"/></svg>`},
+    {id:'chain',n:'Gold Chain',charSVG:`<path d="M62 162 Q100 176 138 162" stroke="#BF9B5A" stroke-width="1.8" fill="none"/><circle cx="70" cy="164" r="2" fill="#BF9B5A"/><circle cx="84" cy="168" r="2" fill="#BF9B5A"/><circle cx="100" cy="170" r="2" fill="#BF9B5A"/><circle cx="116" cy="168" r="2" fill="#BF9B5A"/><circle cx="130" cy="164" r="2" fill="#BF9B5A"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="#BF9B5A" stroke-width="1.5"><path d="M4 10 Q12 20 20 10"/><circle cx="6" cy="9" r="1.2" fill="#BF9B5A"/><circle cx="10" cy="12" r="1.2" fill="#BF9B5A"/><circle cx="14" cy="12" r="1.2" fill="#BF9B5A"/><circle cx="18" cy="9" r="1.2" fill="#BF9B5A"/></svg>`},
+    {id:'choker',n:'Choker',charSVG:`<path d="M64 158 Q100 166 136 158" stroke="#1A1008" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="100" cy="160" r="3" fill="#BF9B5A" stroke="rgba(28,18,8,.3)" stroke-width=".5"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 Q12 18 20 12"/><circle cx="12" cy="15" r="2" fill="none" stroke-width="1.5"/></svg>`},
+    {id:'pendant',n:'Pendant',charSVG:`<path d="M64 160 Q100 172 136 160" stroke="#BF9B5A" stroke-width="1.6" fill="none"/><line x1="100" y1="172" x2="100" y2="183" stroke="#BF9B5A" stroke-width="1.5"/><path d="M94 183 Q100 190 106 183 Q100 176 94 183Z" fill="#BF9B5A"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8 Q12 14 19 8"/><line x1="12" y1="14" x2="12" y2="18"/><path d="M9 18 Q12 22 15 18 Q12 14 9 18"/></svg>`},
+    {id:'beads',n:'Bead Necklace',charSVG:`<circle cx="68" cy="162" r="3" fill="#C4687A"/><circle cx="78" cy="166" r="3" fill="#BF9B5A"/><circle cx="88" cy="168" r="3" fill="#C4687A"/><circle cx="100" cy="169" r="3" fill="#BF9B5A"/><circle cx="112" cy="168" r="3" fill="#C4687A"/><circle cx="122" cy="166" r="3" fill="#BF9B5A"/><circle cx="132" cy="162" r="3" fill="#C4687A"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 Q12 20 20 12"/><circle cx="7" cy="14" r="1.5" fill="#C4687A"/><circle cx="10" cy="16" r="1.5" fill="#BF9B5A"/><circle cx="14" cy="16" r="1.5" fill="#C4687A"/><circle cx="17" cy="14" r="1.5" fill="#BF9B5A"/></svg>`}
+  ],
+  bracelet:[
+    {id:'none',n:'None',charSVG:'',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="14" rx="8" ry="4"/><line x1="4" y1="10" x2="4" y2="14"/><line x1="20" y1="10" x2="20" y2="14"/><ellipse cx="12" cy="10" rx="8" ry="4"/></svg>`},
+    {id:'gold-bangle',n:'Gold Bangle',charSVG:`<ellipse cx="155" cy="316" rx="13" ry="6" stroke="#BF9B5A" stroke-width="2.5" fill="none"/><ellipse cx="155" cy="315" rx="12" ry="5" stroke="rgba(201,168,76,.3)" stroke-width="1" fill="none"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="#BF9B5A" stroke-width="2.5"><ellipse cx="12" cy="13" rx="9" ry="5"/></svg>`},
+    {id:'beaded',n:'Beaded',charSVG:`<ellipse cx="155" cy="316" rx="13" ry="6" stroke="#C4687A" stroke-width="3" fill="none"/><circle cx="145" cy="316" r="2" fill="#C4687A"/><circle cx="151" cy="311" r="2" fill="#BF9B5A"/><circle cx="159" cy="310" r="2" fill="#C4687A"/><circle cx="166" cy="314" r="2" fill="#BF9B5A"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="13" rx="9" ry="5"/><circle cx="6" cy="11" r="1.5" fill="#C4687A"/><circle cx="10" cy="9" r="1.5" fill="#BF9B5A"/><circle cx="14" cy="9" r="1.5" fill="#C4687A"/><circle cx="18" cy="11" r="1.5" fill="#BF9B5A"/></svg>`},
+    {id:'cuff',n:'Wide Cuff',charSVG:`<path d="M142 308 Q148 304 166 308 L168 320 Q152 324 140 320Z" fill="#BF9B5A" stroke="rgba(28,18,8,.2)" stroke-width=".8"/><line x1="142" y1="314" x2="168" y2="314" stroke="rgba(28,18,8,.15)" stroke-width=".8"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10 Q4 8 12 8 Q20 8 20 10 L20 16 Q20 18 12 18 Q4 18 4 16Z"/></svg>`}
+  ],
+  ring:[
+    {id:'none',n:'None',charSVG:'',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="14" r="6"/><path d="M9 8 Q10 5 12 5 Q14 5 15 8"/></svg>`},
+    {id:'gold',n:'Gold Band',charSVG:`<circle cx="45" cy="318" r="5" stroke="#BF9B5A" stroke-width="2" fill="none"/><path d="M42 313 Q43 310 45 310 Q47 310 48 313" stroke="#BF9B5A" stroke-width="1.5" fill="none"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="#BF9B5A" stroke-width="2"><circle cx="12" cy="14" r="5"/><path d="M10 9 Q11 7 12 7 Q13 7 14 9"/></svg>`},
+    {id:'statement',n:'Statement',charSVG:`<circle cx="45" cy="318" r="6" stroke="#BF9B5A" stroke-width="2" fill="rgba(201,168,76,.15)"/><circle cx="45" cy="318" r="3" fill="#BF9B5A"/><circle cx="39" cy="315" r="1.5" fill="#C4687A"/><circle cx="51" cy="315" r="1.5" fill="#C4687A"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="14" r="5"/><path d="M9 9 Q10 6 12 6 Q14 6 15 9"/><circle cx="12" cy="14" r="2.5" fill="currentColor"/></svg>`}
+  ],
+  shoes:[
+    {id:'none',n:'Bare',charSVG:'',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18 Q8 10 16 12 Q21 13 21 18Z"/></svg>`},
+    {id:'heels',n:'Heels',charSVG:`<path d="M60 463 Q66 467 80 467" stroke="#1A1008" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M62 463 Q60 471 58 475 L54 475" stroke="#1A1008" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M118 463 Q124 467 138 467" stroke="#1A1008" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M120 463 Q118 471 116 475 L112 475" stroke="#1A1008" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18 Q8 10 16 12 Q21 13 21 18Z"/><line x1="6" y1="18" x2="6" y2="22"/><line x1="4" y1="22" x2="8" y2="22"/></svg>`},
+    {id:'sneakers',n:'Sneakers',charSVG:`<path d="M46 459 Q60 453 78 455 L80 463 Q60 465 46 463Z" fill="#E8E0D5" stroke="#1A1008" stroke-width="1.2"/><path d="M54 455 Q58 450 64 453" stroke="rgba(28,18,8,.2)" stroke-width="1" fill="none"/><path d="M116 459 Q130 453 148 455 L150 463 Q130 465 116 463Z" fill="#E8E0D5" stroke="#1A1008" stroke-width="1.2"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16 Q5 10 12 12 L20 12 Q22 13 22 16 Q18 18 2 18Z"/><line x1="8" y1="12" x2="8" y2="16"/></svg>`},
+    {id:'boots',n:'Ankle Boots',charSVG:`<path d="M54 418 Q50 436 48 463 L74 463 Q72 446 70 418Z" fill="#3A2818" stroke="rgba(28,18,8,.3)" stroke-width="1"/><line x1="53" y1="434" x2="72" y2="434" stroke="rgba(255,255,255,.1)" stroke-width="1"/><path d="M124 418 Q122 436 120 463 L146 463 Q148 446 146 418Z" fill="#3A2818" stroke="rgba(28,18,8,.3)" stroke-width="1"/><line x1="123" y1="434" x2="144" y2="434" stroke="rgba(255,255,255,.1)" stroke-width="1"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 L4 22 L20 22 L18 2Z"/><path d="M9 2 Q9 5 12 5 Q15 5 15 2"/></svg>`},
+    {id:'flats',n:'Ballet Flats',charSVG:`<ellipse cx="65" cy="464" rx="17" ry="6" fill="#C8906A" stroke="rgba(28,18,8,.2)" stroke-width="1"/><path d="M74 459 Q78 457 82 459" stroke="rgba(28,18,8,.15)" stroke-width="1" fill="none"/><ellipse cx="135" cy="464" rx="17" ry="6" fill="#C8906A" stroke="rgba(28,18,8,.2)" stroke-width="1"/><path d="M144 459 Q148 457 152 459" stroke="rgba(28,18,8,.15)" stroke-width="1" fill="none"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 15 Q8 9 16 12 Q20 13 20 15 Q16 17 2 17Z"/><path d="M16 12 Q18 10 20 11"/></svg>`},
+    {id:'sandals',n:'Sandals',charSVG:`<line x1="54" y1="461" x2="78" y2="461" stroke="#8A6030" stroke-width="2.5" stroke-linecap="round"/><line x1="66" y1="461" x2="66" y2="451" stroke="#8A6030" stroke-width="2"/><line x1="60" y1="457" x2="72" y2="457" stroke="#8A6030" stroke-width="1.5"/><line x1="122" y1="461" x2="146" y2="461" stroke="#8A6030" stroke-width="2.5" stroke-linecap="round"/><line x1="134" y1="461" x2="134" y2="451" stroke="#8A6030" stroke-width="2"/><line x1="128" y1="457" x2="140" y2="457" stroke="#8A6030" stroke-width="1.5"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="17" x2="16" y2="17"/><path d="M3 17 Q3 14 8 13"/><line x1="8" y1="13" x2="8" y2="9"/></svg>`}
+  ],
+  bag:[
+    {id:'none',n:'None',charSVG:'',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 L4 22 L20 22 L18 2Z"/><path d="M9 2 Q9 5 12 5 Q15 5 15 2"/></svg>`},
+    {id:'tote',n:'Tote Bag',charSVG:`<rect x="26" y="254" width="24" height="32" rx="3" fill="#8A6030" stroke="rgba(28,18,8,.22)" stroke-width="1"/><path d="M30 254 Q32 246 36 254" stroke="#6A4020" stroke-width="1.8" fill="none"/><path d="M40 254 Q42 246 46 254" stroke="#6A4020" stroke-width="1.8" fill="none"/><line x1="28" y1="266" x2="48" y2="266" stroke="rgba(255,255,255,.18)" stroke-width="1"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="14" rx="2"/><path d="M8 8 Q8 4 12 4 Q16 4 16 8"/></svg>`},
+    {id:'clutch',n:'Clutch',charSVG:`<rect x="22" y="273" width="32" height="18" rx="7" fill="#BF9B5A" stroke="rgba(28,18,8,.22)" stroke-width="1"/><circle cx="38" cy="282" r="2.5" fill="rgba(28,18,8,.3)"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10 Q3 8 12 8 Q21 8 21 10 L21 18 Q21 20 12 20 Q3 20 3 18Z"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>`},
+    {id:'shoulder',n:'Shoulder Bag',charSVG:`<rect x="24" y="248" width="26" height="28" rx="4" fill="#4A2840" stroke="rgba(28,18,8,.2)" stroke-width="1"/><path d="M28 248 Q37 236 37 248" stroke="#3A1830" stroke-width="2" fill="none"/><line x1="25" y1="260" x2="49" y2="260" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/><circle cx="37" cy="256" r="2" fill="rgba(201,168,76,.5)"/>`,
+     icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="13" rx="2"/><path d="M7 10 Q7 5 12 5 Q17 5 17 10"/><line x1="4" y1="16" x2="20" y2="16"/></svg>`}
+  ]
+};
+
+// ─────────────────────────────────────
+// CLOTHING PALETTES
+// ─────────────────────────────────────
+const PAL={
+  earth:['#8B4513','#C68B4A','#D4A070','#B87040','#7A5030','#A08060','#4A2810','#E0C0A0'],
+  vibrant:['#E05030','#E0A020','#30A060','#3060C0','#A030C0','#C04080','#20A0B0','#E06040'],
+  pastel:['#F5D0D8','#F5E0D0','#D8E8F5','#D8F5E0','#F5F0D8','#E8D8F5','#F5D8E8','#D8F5F5'],
+  neutral:['#F5F0E8','#E8E0D0','#D0C8B8','#C0B8A8','#A09888','#806858','#604838','#402818'],
+  jewel:['#1A3A6A','#3A1A6A','#6A1A3A','#1A6A3A','#6A4A1A','#1A5A6A','#6A1A1A','#2A4A2A']
+};
+
+// ─────────────────────────────────────
+// CLOTHING DATABASE
+// ─────────────────────────────────────
+const DB=[
+  // NIGERIAN
+  {id:'ng1',n:'Iro & Buba',org:'Nigerian · Yoruba',cat:'nigerian',type:'sets',occ:'cultural',sea:'all',mat:'Aso-oke Handwoven',
+   desc:'The quintessential Yoruba ensemble — Iro (wrapper skirt) and Buba (blouse) — worn at weddings and naming ceremonies. The Aso-oke fabric is handwoven with geometric precision, each pattern carrying ancestral meaning.',tags:['Yoruba','Ceremony','Handwoven','Aso-oke'],col:'#C9A84C',pal:PAL.earth,
+   svg:`<path d="M65 172 Q58 235 60 333 L140 333 Q142 235 135 172Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M65 172 Q61 208 63 258 L137 258 Q139 208 135 172Z" fill="{c2}"/><line x1="75" y1="185" x2="75" y2="257" stroke="rgba(28,18,8,.2)" stroke-width="4"/><line x1="90" y1="183" x2="90" y2="257" stroke="rgba(28,18,8,.2)" stroke-width="4"/><line x1="105" y1="182" x2="105" y2="257" stroke="rgba(28,18,8,.2)" stroke-width="4"/><line x1="120" y1="183" x2="120" y2="257" stroke="rgba(28,18,8,.2)" stroke-width="4"/><path d="M63 260 Q60 296 62 333 L138 333 Q140 296 137 260Z" fill="{c3}"/><line x1="68" y1="272" x2="132" y2="272" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><line x1="66" y1="295" x2="134" y2="295" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/><line x1="64" y1="318" x2="136" y2="318" stroke="rgba(255,255,255,.18)" stroke-width="1"/>`},
+  {id:'ng2',n:'Ankara Maxi',org:'Nigerian · Pan-African',cat:'nigerian',type:'dresses',occ:'cultural',sea:'all',mat:'Ankara Wax-Print Cotton',
+   desc:'Vibrant Ankara print in a floor-length silhouette. African wax-print fabric became a bold symbol of identity and pride across West Africa — reinvented by each generation.',tags:['Ankara','Wax Print','Maxi','Bold'],col:'#B5451B',pal:PAL.vibrant,
+   svg:`<path d="M62 170 Q54 250 52 335 L148 335 Q146 250 138 170Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><circle cx="78" cy="205" r="7" fill="rgba(255,255,255,.28)"/><circle cx="100" cy="196" r="6" fill="rgba(255,255,255,.28)"/><circle cx="122" cy="205" r="7" fill="rgba(255,255,255,.28)"/><circle cx="68" cy="235" r="5" fill="rgba(255,255,255,.22)"/><circle cx="90" cy="228" r="6" fill="rgba(255,255,255,.22)"/><circle cx="112" cy="230" r="5" fill="rgba(255,255,255,.22)"/><circle cx="134" cy="228" r="6" fill="rgba(255,255,255,.22)"/><path d="M60 265 Q62 260 66 265 Q70 270 74 265 Q78 260 82 265 Q86 270 90 265 Q94 260 98 265 Q102 270 106 265 Q110 260 114 265 Q118 270 122 265 Q126 260 130 265 Q134 270 138 265 Q142 260 146 265" stroke="rgba(255,255,255,.38)" stroke-width="1.8" fill="none"/>`},
+  {id:'ng3',n:'Agbada (Female)',org:'Nigerian · Yoruba/Hausa',cat:'nigerian',type:'sets',occ:'dinner',sea:'all',mat:'Brocade/Damask',
+   desc:'A regal flowing ensemble. The Agbada commands presence with dramatic wide sleeves and richly embroidered fabric — once worn only by royalty, now gracing weddings and state occasions.',tags:['Agbada','Regal','Brocade','Formal'],col:'#3D4A5C',pal:PAL.jewel,
+   svg:`<path d="M52 168 Q42 242 46 335 L154 335 Q158 242 148 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M52 176 Q36 230 38 300" stroke="{c}" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M148 176 Q164 230 162 300" stroke="{c}" stroke-width="28" fill="none" stroke-linecap="round"/><circle cx="100" cy="185" r="12" fill="rgba(201,168,76,.2)" stroke="rgba(201,168,76,.5)" stroke-width="1.5"/><path d="M88 185 Q94 178 100 185 Q106 192 112 185" stroke="rgba(201,168,76,.7)" stroke-width="1.5" fill="none"/><line x1="82" y1="202" x2="118" y2="202" stroke="rgba(201,168,76,.4)" stroke-width="1.2"/>`},
+  {id:'ng4',n:'Kaba & Slit',org:'Nigerian/Ghanaian',cat:'nigerian',type:'dresses',occ:'cultural',sea:'all',mat:'Kente Fabric',
+   desc:'Tailored blouse (kaba) with matching straight skirt (slit), cut from the same fabric — the sophisticated cornerstone of formal West African dressing.',tags:['Kaba','West African','Tailored','Formal'],col:'#8A5A1A',pal:PAL.vibrant,
+   svg:`<path d="M68 168 Q62 215 64 268 L136 268 Q138 215 132 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M68 170 Q64 200 66 220" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M132 170 Q136 200 134 220" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M64 266 Q62 300 64 335 L136 335 Q138 300 136 266Z" fill="{c2}"/><line x1="78" y1="182" x2="78" y2="265" stroke="rgba(255,255,255,.25)" stroke-width="4"/><line x1="100" y1="180" x2="100" y2="265" stroke="rgba(255,255,255,.25)" stroke-width="4"/><line x1="122" y1="182" x2="122" y2="265" stroke="rgba(255,255,255,.25)" stroke-width="4"/>`},
+  {id:'ng5',n:'Off-Shoulder Ankara',org:'Nigerian · Modern',cat:'nigerian',type:'tops',occ:'casual',sea:'summer',mat:'Ankara Cotton',
+   desc:'A contemporary off-shoulder crop top cut from Ankara wax-print — merging traditional fabric with modern silhouette, honouring roots while writing new chapters.',tags:['Off-Shoulder','Ankara','Crop','Modern'],col:'#C04030',pal:PAL.vibrant,
+   svg:`<path d="M60 182 Q55 215 58 258 L142 258 Q145 215 140 182Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M60 184 Q58 188 58 194 L142 194 Q142 188 140 184" stroke="rgba(28,18,8,.2)" stroke-width="1.5" fill="rgba(255,255,255,.14)"/><circle cx="80" cy="214" r="5" fill="rgba(255,255,255,.28)"/><circle cx="100" cy="208" r="5" fill="rgba(255,255,255,.28)"/><circle cx="120" cy="214" r="5" fill="rgba(255,255,255,.28)"/>`},
+  // JAPANESE
+  {id:'jp1',n:'Furisode Kimono',org:'Japanese',cat:'japanese',type:'dresses',occ:'cultural',sea:'spring',mat:'Silk / Chirimen',
+   desc:'The Furisode — the most formal kimono for unmarried women — is worn at Coming-of-Age ceremonies. Its long flowing sleeves and floral motifs carry centuries of meaning.',tags:['Kimono','Furisode','Silk','Formal'],col:'#8A3060',pal:['#8A3060','#C8506A','#4A6890','#3A8060','#8A6030','#C04030','#F5F0E8'],
+   svg:`<path d="M58 168 Q52 242 56 335 L144 335 Q148 242 142 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M58 176 Q36 228 30 308" stroke="{c}" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M142 176 Q164 228 170 308" stroke="{c}" stroke-width="28" fill="none" stroke-linecap="round"/><circle cx="80" cy="220" r="9" fill="rgba(255,255,200,.28)"/><circle cx="80" cy="220" r="5" fill="rgba(255,255,150,.45)"/><circle cx="105" cy="240" r="7" fill="rgba(255,200,200,.28)"/><circle cx="120" cy="225" r="9" fill="rgba(255,255,200,.28)"/><rect x="86" y="268" width="28" height="38" rx="3" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>`},
+  {id:'jp2',n:'Yukata',org:'Japanese',cat:'japanese',type:'dresses',occ:'cultural',sea:'summer',mat:'Dyed Cotton',
+   desc:'A casual summer kimono worn at matsuri festivals and fireworks displays. Lighter than silk kimono, featuring bold dyed patterns on cotton.',tags:['Yukata','Summer','Festival','Cotton'],col:'#2A5A8A',pal:PAL.jewel,
+   svg:`<path d="M60 168 Q54 240 58 332 L142 332 Q146 240 140 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M60 176 Q42 240 44 305" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M140 176 Q158 240 156 305" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><line x1="68" y1="245" x2="132" y2="245" stroke="rgba(255,255,255,.38)" stroke-width="2.5"/><rect x="82" y="258" width="36" height="26" rx="2" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>`},
+  {id:'jp3',n:'Haori Jacket',org:'Japanese',cat:'japanese',type:'tops',occ:'modern',sea:'all',mat:'Silk / Synthetic',
+   desc:'A hip-length jacket worn over kimono or modern outfits. Once exclusively masculine, the haori is now a fashion staple — its flowing silhouette and rich lining making it an icon of Japanese cool.',tags:['Haori','Jacket','Layering','Modern'],col:'#4A2840',pal:PAL.jewel,
+   svg:`<path d="M62 168 Q56 230 58 295 L142 295 Q144 230 138 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M62 175 Q44 228 46 295" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M138 175 Q156 228 154 295" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M88 168 Q94 195 92 240" stroke="rgba(255,255,255,.22)" stroke-width="1.2" fill="none"/><path d="M112 168 Q106 195 108 240" stroke="rgba(255,255,255,.22)" stroke-width="1.2" fill="none"/>`},
+  // CHINESE
+  {id:'cn1',n:'Qipao / Cheongsam',org:'Chinese',cat:'chinese',type:'dresses',occ:'dinner',sea:'all',mat:'Silk / Brocade',
+   desc:'The Qipao (旗袍) — symbol of Chinese feminine elegance from 1920s Shanghai. High collar, diagonal frog closure, and side slits define a garment that sculpts time itself.',tags:['Qipao','Cheongsam','Silk','Elegant'],col:'#C04030',pal:PAL.jewel,
+   svg:`<path d="M72 168 Q67 242 69 335 L131 335 Q133 242 128 168Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M72 176 Q60 222 62 280" stroke="{c}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M128 176 Q140 222 138 280" stroke="{c}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M72 168 Q77 178 84 168" stroke="rgba(28,18,8,.4)" stroke-width="1.5" fill="none"/><circle cx="80" cy="182" r="2" fill="rgba(201,168,76,.9)"/><circle cx="80" cy="194" r="2" fill="rgba(201,168,76,.9)"/><circle cx="80" cy="206" r="2" fill="rgba(201,168,76,.9)"/><circle cx="100" cy="222" r="10" fill="rgba(255,215,0,.14)"/><path d="M93 222 Q100 215 107 222 Q100 229 93 222Z" fill="rgba(255,215,0,.32)"/>`},
+  {id:'cn2',n:'Hanfu',org:'Chinese · Han Dynasty',cat:'chinese',type:'dresses',occ:'cultural',sea:'spring',mat:'Silk / Gauze',
+   desc:'Hanfu (汉服) — traditional Han Chinese clothing with 3,000 years of history. Flowing layers, crossed collar, and elegant sash tie; a cultural revival embraced by young Chinese women.',tags:['Hanfu','Traditional','Flowing','Heritage'],col:'#5C7A5A',pal:PAL.jewel,
+   svg:`<path d="M56 168 Q46 242 48 335 L152 335 Q154 242 144 168Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2" opacity=".9"/><path d="M56 176 Q30 238 28 328" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round" opacity=".85"/><path d="M144 176 Q170 238 172 328" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round" opacity=".85"/><path d="M78 172 Q88 210 82 258" stroke="rgba(255,255,255,.28)" stroke-width="2.5" fill="none"/><path d="M122 172 Q112 210 118 258" stroke="rgba(255,255,255,.28)" stroke-width="2.5" fill="none"/><line x1="52" y1="288" x2="148" y2="288" stroke="rgba(255,255,255,.2)" stroke-width="2"/>`},
+  // INDIAN
+  {id:'in1',n:'Saree',org:'Indian',cat:'indian',type:'sets',occ:'cultural',sea:'all',mat:'Silk / Chiffon',
+   desc:'An unstitched cloth of 5–9 metres draped in hundreds of regional styles — Kanjeevaram, Banarasi, Chanderi. Possibly the world\'s oldest living garment.',tags:['Saree','Drape','Silk','Timeless'],col:'#C9A84C',pal:PAL.vibrant,
+   svg:`<path d="M64 168 Q56 238 58 335 L142 335 Q144 238 136 168Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M136 172 Q142 222 140 278 Q148 248 160 228 Q166 242 162 278" stroke="{c}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".78"/><path d="M64 278 Q56 298 50 325" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round" opacity=".68"/><line x1="64" y1="232" x2="136" y2="232" stroke="rgba(201,168,76,.55)" stroke-width="2"/><circle cx="78" cy="192" r="4" fill="rgba(201,168,76,.65)"/><circle cx="94" cy="187" r="3.5" fill="rgba(201,168,76,.65)"/><circle cx="108" cy="192" r="4" fill="rgba(201,168,76,.65)"/>`},
+  {id:'in2',n:'Salwar Kameez',org:'Indian / Pakistani',cat:'indian',type:'sets',occ:'cultural',sea:'all',mat:'Cotton / Georgette',
+   desc:'Tunic (kameez) over loose trousers (salwar), often with a matching dupatta. Transcends formality — the beauty of everyday South Asian fashion.',tags:['Salwar','Kameez','South Asian','Everyday'],col:'#6A3080',pal:PAL.pastel,
+   svg:`<path d="M64 168 Q58 235 60 335 L140 335 Q142 235 136 168Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M64 175 Q46 232 48 295" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M136 175 Q154 232 152 295" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><line x1="68" y1="262" x2="132" y2="262" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M80 172 Q76 218 78 255" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none"/><path d="M100 170 Q100 218 100 255" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none"/>`},
+  {id:'in3',n:'Lehenga Choli',org:'Indian',cat:'indian',type:'sets',occ:'wedding',sea:'all',mat:'Silk / Velvet / Zari',
+   desc:'Full circular skirt with cropped blouse and dupatta — the crown jewel of Indian bridal fashion. Embroidered with zari thread, worn with the weight of love and heritage.',tags:['Lehenga','Bridal','Zari','Wedding'],col:'#A02040',pal:PAL.jewel,
+   svg:`<path d="M76 192 Q70 225 72 252 L128 252 Q130 225 124 192Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M76 194 Q64 225 66 252" stroke="{c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M124 194 Q136 225 134 252" stroke="{c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M68 250 Q44 275 40 335 L160 335 Q156 275 132 250Z" fill="{c2}"/><path d="M56 285 Q62 270 70 285 Q78 270 86 285 Q94 270 100 285 Q106 270 114 285 Q122 270 130 285 Q138 270 144 285" stroke="rgba(201,168,76,.5)" stroke-width="1.5" fill="none"/><circle cx="100" cy="198" r="3" fill="rgba(201,168,76,.8)"/>`},
+  // KOREAN
+  {id:'kr1',n:'Hanbok',org:'Korean',cat:'korean',type:'sets',occ:'cultural',sea:'spring',mat:'Silk / Ramie',
+   desc:'The Hanbok (한복) worn at Seollal and Chuseok. The jeogori jacket and chima skirt create an iconic silhouette — high-waisted, generously flowing, profoundly beautiful.',tags:['Hanbok','Jeogori','Chima','Traditional'],col:'#E05078',pal:['#E05078','#4A90C8','#5C9A5A','#C9A84C','#8A50A0','#F5F0E8'],
+   svg:`<path d="M74 202 Q68 240 70 268 L130 268 Q132 240 126 202Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M74 206 Q56 238 52 285" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M126 206 Q144 238 148 285" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M60 265 Q50 295 48 335 L152 335 Q150 295 140 265Z" fill="{c2}" opacity=".9"/><line x1="58" y1="285" x2="142" y2="285" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M90 208 Q96 222 Q100 226 Q104 222 Q110 208" stroke="rgba(255,255,255,.6)" stroke-width="1.8" fill="rgba(255,255,255,.16)"/>`},
+  {id:'kr2',n:'Modern Hanbok',org:'Korean · Contemporary',cat:'korean',type:'dresses',occ:'casual',sea:'spring',mat:'Mixed Fabric',
+   desc:'A fusion embraced globally — traditional Hanbok silhouette reimagined with contemporary fabrics. A bridge between heritage and now.',tags:['Modern','K-Fashion','Contemporary','Heritage'],col:'#5A88C0',pal:PAL.pastel,
+   svg:`<path d="M70 185 Q64 230 66 295 L134 295 Q136 230 130 185Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M70 190 Q54 232 56 288" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M130 190 Q146 232 144 288" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M70 293 Q64 310 66 335 L134 335 Q136 310 130 293Z" fill="{c2}"/><line x1="68" y1="254" x2="132" y2="254" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>`},
+  // BRITISH
+  {id:'gb1',n:'Trench Coat Dress',org:'British',cat:'british',type:'dresses',occ:'casual',sea:'winter',mat:'Gabardine / Wool',
+   desc:'Quintessentially British — born in WWI, refined by Burberry. As a dress silhouette it combines authority with elegance — belted, structured, timeless.',tags:['Trench','British','Structured','Winter'],col:'#8A6030',pal:PAL.earth,
+   svg:`<path d="M60 168 Q54 240 56 335 L144 335 Q146 240 140 168Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M60 175 Q40 242 42 318" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M140 175 Q160 242 158 318" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><line x1="58" y1="262" x2="142" y2="262" stroke="rgba(28,18,8,.18)" stroke-width="2.5"/><circle cx="100" cy="262" r="4" fill="rgba(201,168,76,.65)"/>`},
+  {id:'gb2',n:'Tweed Blazer Set',org:'British',cat:'british',type:'sets',occ:'dinner',sea:'winter',mat:'Harris Tweed / Wool',
+   desc:'The backbone of English dressing — tailored blazer with matching trousers or skirt. Harris Tweed woven in the Outer Hebrides: unmistakably British, unmistakably elegant.',tags:['Tweed','Blazer','British','Tailored'],col:'#4A5838',pal:PAL.earth,
+   svg:`<path d="M64 168 Q58 235 60 305 L140 305 Q142 235 136 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M64 175 Q46 232 48 305" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M136 175 Q154 232 152 305" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="88" cy="195" r="2.5" fill="rgba(201,168,76,.75)"/><circle cx="88" cy="208" r="2.5" fill="rgba(201,168,76,.75)"/><path d="M60 305 Q58 320 60 335 L140 335 Q142 320 140 305Z" fill="{c2}"/>`},
+  // FRENCH
+  {id:'fr1',n:'Parisian Wrap Dress',org:'French · Parisian',cat:'french',type:'dresses',occ:'dinner',sea:'spring',mat:'Silk Crêpe / Jersey',
+   desc:'The definition of effortless chic. A V-neckline, sash tie, and fluid fall make it the most versatile piece in the French wardrobe. Never overdressed, never underdressed.',tags:['Wrap Dress','Parisian','Silk','Versatile'],col:'#4A2840',pal:PAL.pastel,
+   svg:`<path d="M64 168 Q56 240 58 335 L142 335 Q144 240 136 168Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M64 175 Q46 240 48 310" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M136 175 Q154 240 152 310" stroke="{c}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M84 168 Q92 215 90 262" stroke="rgba(28,18,8,.12)" stroke-width="1.2" fill="none"/><path d="M100 262 Q98 278 94 295" stroke="rgba(255,255,255,.28)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 262 Q102 278 106 295" stroke="rgba(255,255,255,.28)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`},
+  // WEST AFRICAN
+  {id:'wa1',n:'Kente Cloth Dress',org:'Ghanaian · Akan',cat:'west-african',type:'dresses',occ:'cultural',sea:'all',mat:'Handwoven Kente',
+   desc:'Royal Ghanaian textile woven in strips. Originally exclusive to royalty — gold for wealth, green for renewal, red for political strength.',tags:['Kente','Ghana','Royal','Handwoven'],col:'#C9A84C',pal:['#C9A84C','#B5451B','#2A6040','#1A1008','#2A4880'],
+   svg:`<path d="M62 168 Q56 240 58 335 L142 335 Q144 240 138 168Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><line x1="62" y1="192" x2="138" y2="192" stroke="rgba(28,18,8,.5)" stroke-width="3.2"/><line x1="60" y1="212" x2="140" y2="212" stroke="#B5451B" stroke-width="2.5"/><line x1="60" y1="228" x2="140" y2="228" stroke="rgba(28,18,8,.5)" stroke-width="3.2"/><line x1="58" y1="248" x2="142" y2="248" stroke="#2A6040" stroke-width="2.5"/><line x1="58" y1="265" x2="142" y2="265" stroke="rgba(28,18,8,.5)" stroke-width="3.2"/><line x1="56" y1="285" x2="144" y2="285" stroke="#B5451B" stroke-width="2.5"/><line x1="55" y1="322" x2="145" y2="322" stroke="{c}" stroke-width="4"/><line x1="90" y1="168" x2="90" y2="335" stroke="rgba(28,18,8,.28)" stroke-width="2"/><line x1="110" y1="168" x2="110" y2="335" stroke="rgba(28,18,8,.28)" stroke-width="2"/>`},
+  {id:'wa2',n:'Grand Boubou',org:'West African · Sahelian',cat:'west-african',type:'sets',occ:'cultural',sea:'all',mat:'Bazin Riche',
+   desc:'Flowing wide-sleeved robe worn across West Africa — Mali, Senegal, Guinea, Nigeria. Embroidered at neckline for Friday prayers, weddings, and state occasions.',tags:['Boubou','Sahelian','Embroidered','Regal'],col:'#2A3880',pal:PAL.jewel,
+   svg:`<path d="M46 168 Q38 242 42 335 L158 335 Q162 242 154 168Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M46 178 Q22 250 24 330" stroke="{c}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M154 178 Q178 250 176 330" stroke="{c}" stroke-width="26" fill="none" stroke-linecap="round"/><circle cx="100" cy="186" r="12" fill="rgba(201,168,76,.14)" stroke="rgba(201,168,76,.55)" stroke-width="1.5"/><path d="M88 186 Q94 179 100 186 Q106 193 112 186" stroke="rgba(201,168,76,.65)" stroke-width="1.5" fill="none"/>`},
+  {id:'wa3',n:'Dashiki Dress',org:'West African',cat:'west-african',type:'dresses',occ:'cultural',sea:'summer',mat:'Cotton / Mud Cloth',
+   desc:'Born in West Africa, became a global symbol of Black pride in the 1960s. The V-neck embroidery and bold prints carry decades of cultural and political meaning.',tags:['Dashiki','Pan-African','V-Neck','Bold'],col:'#A04820',pal:PAL.vibrant,
+   svg:`<path d="M62 168 Q56 240 58 335 L142 335 Q144 240 138 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M62 175 Q44 238 46 315" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M138 175 Q156 238 154 315" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M88 168 Q94 188 100 195 Q106 188 112 168" stroke="rgba(201,168,76,.65)" stroke-width="2" fill="rgba(201,168,76,.12)"/><circle cx="100" cy="198" r="6" fill="rgba(201,168,76,.35)"/>`},
+  // MIDDLE EASTERN
+  {id:'me1',n:'Modern Abaya',org:'Arabian / Gulf',cat:'middle-eastern',type:'dresses',occ:'cultural',sea:'all',mat:'Crêpe / Chiffon',
+   desc:'The contemporary Abaya evolved into a canvas for high fashion across the Gulf — embroidered, structured, cape-style and open-front silhouettes fusing modesty with global fashion intelligence.',tags:['Abaya','Gulf','Modest Fashion','Modern'],col:'#1A1008',pal:['#1A1008','#2A2830','#3D4A5C','#4A2840','#8A1818','#BF9B5A'],
+   svg:`<path d="M54 168 Q46 245 48 335 L152 335 Q154 245 146 168Z" fill="{c}" stroke="rgba(28,18,8,.3)" stroke-width="1.2"/><path d="M54 178 Q32 252 30 335" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M146 178 Q168 252 170 335" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><line x1="58" y1="315" x2="142" y2="315" stroke="rgba(201,168,76,.38)" stroke-width="1.5"/><line x1="55" y1="328" x2="145" y2="328" stroke="rgba(201,168,76,.35)" stroke-width="1.5"/>`},
+  {id:'me2',n:'Kaftan',org:'Middle Eastern / North African',cat:'middle-eastern',type:'dresses',occ:'beach',sea:'summer',mat:'Silk / Lightweight Cotton',
+   desc:'Stretching across North Africa, the Middle East, and Central Asia as a garment of everyday ease and ceremonial occasion — beautiful on every body.',tags:['Kaftan','MENA','Flowing','Beach'],col:'#5A3A6A',pal:PAL.jewel,
+   svg:`<path d="M50 165 Q42 240 46 335 L154 335 Q158 240 150 165Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M50 173 Q26 248 28 335" stroke="{c}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M150 173 Q174 248 172 335" stroke="{c}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M88 165 Q94 182 100 188 Q106 182 112 165" stroke="rgba(201,168,76,.55)" stroke-width="1.8" fill="rgba(201,168,76,.08)"/><line x1="52" y1="268" x2="148" y2="268" stroke="rgba(201,168,76,.25)" stroke-width="1.5"/>`},
+  // MODERN
+  {id:'mo1',n:'Power Blazer Suit',org:'Modern · Global',cat:'modern',type:'sets',occ:'dinner',sea:'all',mat:'Wool Crêpe',
+   desc:'The women\'s power suit defines female professional authority. Communicates competence, ambition, and elegance simultaneously.',tags:['Power Suit','Tailored','Blazer','Professional'],col:'#2C2C2C',pal:PAL.neutral,
+   svg:`<path d="M64 168 Q58 238 60 305 L140 305 Q142 238 136 168Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M64 175 Q46 238 48 305" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M136 175 Q154 238 152 305" stroke="{c}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M82 168 Q88 195 86 240" stroke="rgba(28,18,8,.18)" stroke-width="1.2" fill="none"/><path d="M118 168 Q112 195 114 240" stroke="rgba(28,18,8,.18)" stroke-width="1.2" fill="none"/><circle cx="88" cy="196" r="2.5" fill="rgba(201,168,76,.75)"/><circle cx="88" cy="209" r="2.5" fill="rgba(201,168,76,.75)"/><path d="M60 303 Q58 320 60 335 L140 335 Q142 320 140 303Z" fill="{c2}"/>`},
+  {id:'mo2',n:'Mini Sundress',org:'Modern · Summer',cat:'modern',type:'dresses',occ:'beach',sea:'summer',mat:'Linen / Cotton',
+   desc:"Summer's defining garment — light, cheerful, effortless. Whether linen for the coast or cotton for a garden party, the sundress asks nothing except that you enjoy the moment.",tags:['Sundress','Summer','Linen','Beach'],col:'#E8C080',pal:PAL.pastel,
+   svg:`<path d="M68 185 Q62 240 65 308 L135 308 Q138 240 132 185Z" fill="{c}" stroke="rgba(28,18,8,.15)" stroke-width="1.2"/><path d="M68 188 Q56 222 58 258" stroke="{c}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M132 188 Q144 222 142 258" stroke="{c}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M72 185 Q80 193 88 185" stroke="rgba(28,18,8,.18)" stroke-width="1.5" fill="rgba(255,255,255,.18)"/><path d="M112 185 Q120 193 128 185" stroke="rgba(28,18,8,.18)" stroke-width="1.5" fill="rgba(255,255,255,.18)"/><circle cx="100" cy="210" r="3" fill="rgba(255,255,255,.4)"/>`},
+  {id:'mo3',n:'Corset & Trousers',org:'Modern · Editorial',cat:'modern',type:'sets',occ:'dinner',sea:'all',mat:'Satin / Tailored Cotton',
+   desc:'Contemporary corset top as outerwear over high-waisted wide-leg trousers — structure meeting volume, feminine silhouette meeting architectural tailoring.',tags:['Corset','High-Waist','Trousers','Editorial'],col:'#1A1008',pal:PAL.jewel,
+   svg:`<path d="M72 202 Q66 248 68 272 L132 272 Q134 248 128 202Z" fill="{c}" stroke="rgba(28,18,8,.25)" stroke-width="1.2"/><line x1="84" y1="208" x2="82" y2="270" stroke="rgba(255,255,255,.14)" stroke-width="4.5"/><line x1="96" y1="206" x2="96" y2="271" stroke="rgba(255,255,255,.14)" stroke-width="4.5"/><line x1="104" y1="206" x2="104" y2="271" stroke="rgba(255,255,255,.14)" stroke-width="4.5"/><line x1="116" y1="208" x2="118" y2="270" stroke="rgba(255,255,255,.14)" stroke-width="4.5"/><path d="M68 270 Q62 300 64 335 L136 335 Q138 300 132 270Z" fill="{c2}"/><circle cx="84" cy="214" r="2" fill="rgba(201,168,76,.75)"/><circle cx="116" cy="214" r="2" fill="rgba(201,168,76,.75)"/>`},
+  {id:'mo4',n:'Maxi Slip Dress',org:'Modern · Minimal',cat:'modern',type:'dresses',occ:'dinner',sea:'summer',mat:'Silk / Satin Bias-Cut',
+   desc:'The bias-cut slip dress — languorous, elegant, deceptively simple. It moves with the body rather than against it. The most intimate silhouette in modern fashion.',tags:['Slip Dress','Bias-Cut','Silk','Minimalist'],col:'#C8A888',pal:PAL.neutral,
+   svg:`<path d="M70 182 Q64 250 66 335 L134 335 Q136 250 130 182Z" fill="{c}" stroke="rgba(28,18,8,.12)" stroke-width="1.2"/><path d="M70 184 Q66 188 70 192 L130 192 Q134 188 130 184" stroke="rgba(28,18,8,.15)" stroke-width=".8" fill="rgba(255,255,255,.18)"/><path d="M74 192 Q70 196 68 202" stroke="{c}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><path d="M126 192 Q130 196 132 202" stroke="{c}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><path d="M76 225 Q74 265 76 315" stroke="rgba(28,18,8,.06)" stroke-width="6" fill="none" stroke-linecap="round"/>`},
+  {id:'mo5',n:'Denim Mini & Crop',org:'Modern · Street',cat:'modern',type:'sets',occ:'casual',sea:'summer',mat:'Denim / Cotton Rib',
+   desc:'The definitive street-style pairing — ribbed crop top with denim micro-mini. Casual in its bones, intentional in its construction.',tags:['Denim','Crop','Mini','Street Style'],col:'#3D5A8A',pal:PAL.jewel,
+   svg:`<path d="M70 188 Q64 222 66 252 L134 252 Q136 222 130 188Z" fill="{c2}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><line x1="78" y1="192" x2="78" y2="250" stroke="rgba(255,255,255,.18)" stroke-width="2.5"/><line x1="88" y1="190" x2="88" y2="251" stroke="rgba(255,255,255,.18)" stroke-width="2.5"/><line x1="100" y1="190" x2="100" y2="251" stroke="rgba(255,255,255,.18)" stroke-width="2.5"/><line x1="112" y1="190" x2="112" y2="251" stroke="rgba(255,255,255,.18)" stroke-width="2.5"/><path d="M66 250 Q62 270 64 298 L136 298 Q138 270 134 250Z" fill="{c}"/><line x1="90" y1="252" x2="88" y2="296" stroke="rgba(255,255,255,.12)" stroke-width="2"/>`},
+  {id:'mo6',n:'Evening Gown',org:'Modern · Formal',cat:'modern',type:'dresses',occ:'dinner',sea:'all',mat:'Chiffon / Satin / Tulle',
+   desc:'The floor-length evening gown — the ultimate expression of modern feminine dressing. Transforms the wearer and the room simultaneously.',tags:['Gown','Evening','Formal','Chiffon'],col:'#1A1A3A',pal:PAL.jewel,
+   svg:`<path d="M70 176 Q62 240 58 335 L142 335 Q138 240 130 176Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M70 180 Q68 184 72 180 L128 180 Q132 184 130 180" stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none"/><path d="M68 180 Q60 196 58 218" stroke="{c}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><path d="M132 180 Q140 196 142 218" stroke="{c}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><path d="M76 218 Q72 268 70 315" stroke="rgba(255,255,255,.06)" stroke-width="7" fill="none" stroke-linecap="round"/>`},
+  {id:'mo7',n:'Oversized Blazer & Mini',org:'Modern · Power Casual',cat:'modern',type:'sets',occ:'casual',sea:'all',mat:'Stretch Suiting',
+   desc:"Oversized blazer over a mini skirt — the power-casual hybrid that conquered contemporary fashion. CEO and off-duty simultaneously.",tags:['Blazer','Mini','Power Casual','Modern'],col:'#4A3828',pal:PAL.neutral,
+   svg:`<path d="M56 168 Q50 235 52 298 L148 298 Q150 235 144 168Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M56 175 Q36 235 38 298" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M144 175 Q164 235 162 298" stroke="{c}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="88" cy="194" r="2.5" fill="rgba(201,168,76,.7)"/><circle cx="88" cy="207" r="2.5" fill="rgba(201,168,76,.7)"/><path d="M52 296 Q50 315 52 332 L148 332 Q150 315 148 296Z" fill="{c2}"/>`},
+  {id:'mo8',n:'Bikini Set',org:'Modern · Beach',cat:'modern',type:'sets',occ:'beach',sea:'summer',mat:'Lycra / Nylon Blend',
+   desc:"Named after Bikini Atoll in 1946 — fashion's smallest, most expressive canvas. Triangle, bandeau, high-waist, crochet — it rewrites itself every season.",tags:['Bikini','Beach','Pool','Swimwear'],col:'#C4687A',pal:PAL.vibrant,
+   svg:`<path d="M82 200 Q76 228 78 250 L122 250 Q124 228 118 200Z" fill="{c}" stroke="rgba(28,18,8,.18)" stroke-width="1.2"/><path d="M84 202 Q87 191 94 202" stroke="{c}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M116 202 Q113 191 106 202" stroke="{c}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M79 248 Q66 265 64 322 L80 322 Q84 282 100 272 Q116 282 120 322 L136 322 Q134 265 121 248Z" fill="{c}"/>`},
+  {id:'mo9',n:'Winter Wrap Coat',org:'Modern · Winter',cat:'modern',type:'dresses',occ:'casual',sea:'winter',mat:'Cashmere / Heavy Wool',
+   desc:'The most elegant winter garment. Wraps the body in warmth without sacrificing silhouette — announces arrival in any room.',tags:['Coat','Winter','Cashmere','Wrap'],col:'#5A3820',pal:PAL.earth,
+   svg:`<path d="M54 165 Q46 240 48 335 L152 335 Q154 240 146 165Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M54 173 Q32 248 34 335" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M146 173 Q168 248 166 335" stroke="{c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M82 165 Q88 228 86 278" stroke="rgba(28,18,8,.14)" stroke-width="1.2" fill="none"/><path d="M100 278 Q96 298 92 322" stroke="rgba(255,255,255,.18)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M100 278 Q104 298 108 322" stroke="rgba(255,255,255,.18)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`},
+  {id:'mo10',n:'Bridal Ball Gown',org:'Modern · Bridal',cat:'modern',type:'dresses',occ:'wedding',sea:'all',mat:'Silk Tulle / Mikado',
+   desc:'The bridal ball gown — structured bodice, voluminous skirt. The most emotionally charged garment in fashion. Every stitch is intention.',tags:['Bridal','Ball Gown','Wedding','Tulle'],col:'#F5F0E8',pal:['#F5F0E8','#EDE5DC','#F0D8E0','#E8E8F5','#C4687A','#BF9B5A'],
+   svg:`<path d="M78 182 Q72 225 74 262 L126 262 Q128 225 122 182Z" fill="{c}" stroke="rgba(28,18,8,.2)" stroke-width="1.2"/><path d="M78 186 Q66 225 68 262" stroke="{c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M122 186 Q134 225 132 262" stroke="{c}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M68 260 Q38 285 34 335 L166 335 Q162 285 132 260Z" fill="{c}"/><path d="M42 310 Q50 295 60 312 Q70 295 80 312 Q90 295 100 312 Q110 295 120 312 Q130 295 140 312 Q150 295 158 310" stroke="rgba(28,18,8,.12)" stroke-width="1.5" fill="none"/><circle cx="100" cy="190" r="3" fill="rgba(201,168,76,.5)"/>`}
+];
+
+// ─────────────────────────────────────
+// BUILD UI
+// ─────────────────────────────────────
+function init(){
+  buildCX(); buildBT(); buildProps(); buildHairs(); buildAS(); buildAccRow(); buildWardrobe();
+  updateCharColour(CX[2]);
+}
+
+function buildCX(){
+  document.getElementById('cxg').innerHTML=CX.map((c,i)=>
+    `<div class="cx ${i===2?'on':''}" style="background:${c.l};box-shadow:inset 0 1px 3px rgba(0,0,0,.22)" title="${c.n}" onclick="setCX(${c.id})"></div>`
+  ).join('');
+}
+function setCX(id){
+  const c=CX.find(x=>x.id===id);
+  document.querySelectorAll('.cx').forEach((el,i)=>el.classList.toggle('on',CX[i].id===id));
+  updateCharColour(c); toast(`Complexion · ${c.n}`);
+}
+function updateCharColour(c){
+  ['s1'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.stopColor=c.l});
+  ['s2','s3'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.stopColor=c.d});
+  ['s4'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.stopColor=c.d});
+}
+
+function buildBT(){
+  document.getElementById('btg').innerHTML=BT.map(b=>
+    `<button class="bt ${b.id==='hourglass'?'on':''}" onclick="setBT('${b.id}')">${b.svg}<span class="bt-n">${b.n}</span></button>`
+  ).join('');
+}
+function setBT(id){
+  S.bt=id; document.querySelectorAll('.bt').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${id}'`)));
+  morphBody(id); toast(`Body · ${BT.find(b=>b.id===id).n}`);
+}
+function morphBody(type){
+  const tbl={
+    slim:{lw:17,aw:13,hw:52},petite:{lw:18,aw:13,hw:52},hourglass:{lw:21,aw:16,hw:60},
+    pear:{lw:24,aw:14,hw:56},athletic:{lw:22,aw:18,hw:60},plus:{lw:28,aw:21,hw:68}
+  };
+  const t=tbl[type]||tbl.hourglass;
+  const ll=document.getElementById('legL'),lr=document.getElementById('legR');
+  const al=document.getElementById('armL'),ar=document.getElementById('armR');
+  const hd=document.getElementById('head');
+  if(ll){ll.setAttribute('stroke-width',t.lw);lr.setAttribute('stroke-width',t.lw)}
+  if(al){al.setAttribute('stroke-width',t.aw);ar.setAttribute('stroke-width',t.aw)}
+  if(hd){hd.setAttribute('rx',t.hw/4+38)}
+  const om=document.getElementById('outM');
+  if(om){const hw=t.hw/2;om.setAttribute('d',`M${100-hw} 176 Q${96-hw} 242 ${98-hw} 335 L${100+hw} 335 Q${102+hw} 242 ${100+hw} 176Z`)}
+  pulseChar();
+}
+function pulseChar(){
+  const w=document.getElementById('cwrap');
+  w.style.animation=''; w.offsetWidth;
+  w.style.animation='morphPulse .4s var(--spring)';
+}
+
+const PROPLABELS=['Height','Waist','Hip','Bust'];
+const PROPIDS=['height','waist','hip','bust'];
+function buildProps(){
+  document.getElementById('props').innerHTML=PROPIDS.map((p,i)=>`
+    <div class="pr"><label>${PROPLABELS[i]}</label>
+    <input type="range" min="1" max="5" value="3" id="sl-${p}" style="--p:50%" oninput="setProp('${p}',this)"/>
+    <span class="pv" id="pv-${p}">3</span></div>`).join('');
+}
+function setProp(prop,el){
+  const v=parseInt(el.value);S[prop]=v;
+  document.getElementById(`pv-${prop}`).textContent=v;
+  el.style.setProperty('--p',((v-1)/4*100)+'%');
+  applyProp(prop,v);
+}
+function applyProp(prop,v){
+  const w=document.getElementById('cwrap');
+  const hsc=0.82+(S.height*0.09);
+  w.style.transform=`scale(${S.zoom||1}) scaleY(${hsc})`;
+  if(prop==='waist'){
+    const om=document.getElementById('outM');
+    if(om){const ww=30+(5-v)*6;om.setAttribute('d',`M${100-ww} 176 Q${96-ww} 242 ${98-ww} 335 L${100+ww} 335 Q${102+ww} 242 ${100+ww} 176Z`)}
+  }
+  if(prop==='hip'){
+    const ll=document.getElementById('legL'),lr=document.getElementById('legR');
+    if(ll){const hw=16+(v-1)*3;ll.setAttribute('stroke-width',hw);lr.setAttribute('stroke-width',hw)}
+  }
+  if(prop==='bust'){
+    const al=document.getElementById('armL'),ar=document.getElementById('armR');
+    if(al){const bw=13+(v-1)*2;al.setAttribute('stroke-width',bw);ar.setAttribute('stroke-width',bw)}
+  }
+  pulseChar();
+}
+
+function buildHairs(){
+  document.getElementById('hg').innerHTML=HR.map(h=>
+    `<button class="hb ${h.id==='long-wavy'?'on':''}" onclick="setHair('${h.id}')">${h.icon}<span>${h.n}</span></button>`
+  ).join('');
+}
+function setHair(id){
+  S.hair=id; document.querySelectorAll('.hb').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${id}'`)));
+  const h=HR.find(x=>x.id===id);
+  document.getElementById('cHair').innerHTML=h.apply;
+  toast(`Hair · ${h.n}`);
+}
+
+function buildAS(){
+  const styles=['Editorial','Anime','Cartoon','Minimal'];
+  const ids=['editorial','anime','cartoon','minimal'];
+  document.getElementById('asg').innerHTML=ids.map((a,i)=>
+    `<button class="asb ${a==='editorial'?'on':''}" onclick="setAS('${a}')">${styles[i]}</button>`
+  ).join('');
+}
+function setAS(id){
+  S.as=id; document.querySelectorAll('.asb').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${id}'`)));
+  const f=document.getElementById('fEd');
+  if(id==='anime')f.innerHTML=`<feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8"/>`;
+  else if(id==='cartoon')f.innerHTML=`<feMorphology operator="erode" radius=".3" result="e"/><feComposite in="SourceGraphic" in2="e" operator="over"/>`;
+  else if(id==='minimal')f.innerHTML=``;
+  else f.innerHTML=`<feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".25"/>`;
+  toast(`Art Style · ${id}`);
+}
+
+function buildAccRow(){
+  const types=[{k:'glasses',l:'Glasses'},{k:'hat',l:'Hat'},{k:'earrings',l:'Earrings'},{k:'necklace',l:'Necklace'},{k:'bracelet',l:'Bracelet'},{k:'ring',l:'Ring'},{k:'shoes',l:'Shoes'},{k:'bag',l:'Bag'}];
+  document.getElementById('arow').innerHTML=types.map(t=>`
+    <div class="asl" onclick="openAccPicker('${t.k}')">
+      <div class="aic" id="aic-${t.k}">${AC[t.k][0].icon}</div>
+      <span class="albl">${t.l}</span>
+    </div>`).join('');
+}
+
+// ─────────────────────────────────────
+// WARDROBE
+// ─────────────────────────────────────
+function buildWardrobe(cat,tab,q){
+  cat=cat||S.cat; tab=tab||S.tab; q=q||S.q;
+  let items=[...DB];
+  if(cat&&cat!=='all') items=items.filter(i=>i.cat===cat||i.occ===cat||i.sea===cat);
+  if(tab&&tab!=='all'&&tab!=='traditional') items=items.filter(i=>i.type===tab);
+  if(tab==='traditional') items=items.filter(i=>i.cat!=='modern');
+  if(q){const ql=q.toLowerCase();items=items.filter(i=>i.n.toLowerCase().includes(ql)||i.org.toLowerCase().includes(ql)||(i.tags||[]).some(t=>t.toLowerCase().includes(ql)))}
+  const wc=document.getElementById('wc');
+  if(!items.length){wc.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;padding:30px;gap:7px;opacity:.4"><span style="font-size:22px">✦</span><span style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4)">No attires found</span></div>`;return}
+  const groups={};items.forEach(i=>{if(!groups[i.cat])groups[i.cat]=[];groups[i.cat].push(i)});
+  const CN={nigerian:'🇳🇬 Nigerian',japanese:'🇯🇵 Japanese',chinese:'🇨🇳 Chinese',indian:'🇮🇳 Indian',korean:'🇰🇷 Korean',british:'🇬🇧 British',french:'🇫🇷 French','west-african':'🌍 West African','middle-eastern':'🌙 Middle Eastern',modern:'⚡ Modern'};
+  wc.innerHTML=Object.entries(groups).map(([cat,list])=>`
+    <div class="cgh" onclick="toggleCG('cg-${cat}',this)"><span class="cgn">${CN[cat]||cat}</span><span class="cga o">›</span></div>
+    <div id="cg-${cat}" class="cg">${list.map((item,idx)=>`
+      <div class="ci ${S.item===item.id?'on':''}" onclick="selectItem('${item.id}')" style="animation-delay:${idx*.04}s">
+        <div class="cip">${makeThumbnail(item)}</div>
+        <div class="cii"><span class="cin">${item.n}</span><span class="cio">${item.org}</span></div>
+      </div>`).join('')}
+    </div>`).join('');
+}
+function makeThumbnail(item){
+  const c=item.col||'#C9A84C';
+  const svg=(item.svg||'').replace(/{c}/g,c).replace(/{c2}/g,c+'CC').replace(/{c3}/g,c+'AA');
+  return`<svg viewBox="40 160 120 180" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">${svg}</svg>`;
+}
+function toggleCG(id,el){
+  const g=document.getElementById(id);if(!g)return;
+  const a=el.querySelector('.cga');
+  const hidden=g.style.display==='none';
+  g.style.display=hidden?'grid':'none';
+  if(a)a.classList.toggle('o',hidden);
+}
+function selectItem(id){
+  S.item=id; const item=DB.find(i=>i.id===id); if(!item)return;
+  document.querySelectorAll('.ci').forEach(el=>el.classList.toggle('on',el.getAttribute('onclick').includes(`'${id}'`)));
+  applyOutfit(item);
+  buildColRow(item.pal||PAL.earth,item.col);
+  updateIP(item);
+  document.getElementById('clbl').textContent=`${item.n} · ${item.org}`;
+  toast(`Wearing: ${item.n}`);
+}
+function applyOutfit(item){
+  const c=S.col||item.col; const c2=c+'CC'; const c3=c+'AA';
+  const svg=(item.svg||'').replace(/{c}/g,c).replace(/{c2}/g,c2).replace(/{c3}/g,c3);
+  const layer=document.getElementById('outL');
+  layer.style.opacity='0';layer.style.transition='opacity .18s';
+  setTimeout(()=>{layer.innerHTML=`<g style="animation:clothesDrop .32s var(--spring) both">${svg}</g>`;layer.style.opacity='1'},160);
+}
+
+// ─────────────────────────────────────
+// COLOUR
+// ─────────────────────────────────────
+function buildColRow(pal,active){
+  const r=document.getElementById('cr');
+  r.innerHTML=pal.map(c=>`<div class="cd ${active===c?'on':''}" style="background:${c}" title="${c}" onclick="applyCol('${c}')"></div>`).join('')+
+    `<div class="ccb" onclick="document.getElementById('cci').click()" title="Custom">+</div>`;
+}
+function applyCol(hex){
+  S.col=hex; document.getElementById('coln').textContent=hex;
+  document.querySelectorAll('.cd').forEach(d=>d.classList.toggle('on',d.title===hex));
+  if(S.item){const item=DB.find(i=>i.id===S.item);if(item)applyOutfit(item)}
+}
+function applyCC(hex){applyCol(hex)}
+
+// ─────────────────────────────────────
+// INFO PANEL
+// ─────────────────────────────────────
+function updateIP(item){
+  document.getElementById('ipt').textContent=item.n;
+  document.getElementById('ipb').textContent=item.desc;
+  document.getElementById('iptgs').innerHTML=(item.tags||[]).map(t=>`<span class="iptg">${t}</span>`).join('')+`<span class="iptg">${item.mat}</span><span class="iptg">${item.occ}</span>`;
+}
+
+// ─────────────────────────────────────
+// ACCESSORIES
+// ─────────────────────────────────────
+function openAccPicker(type){
+  S.accType=type; const list=AC[type]||[];
+  document.getElementById('accMT').textContent=`Choose ${type.charAt(0).toUpperCase()+type.slice(1)}`;
+  document.getElementById('apg').innerHTML=list.map(a=>`
+    <button class="api ${S.acc[type]===a.id?'on':''}" onclick="pickAcc('${type}','${a.id}')">
+      ${a.icon}<div class="apn">${a.n}</div>
+    </button>`).join('');
+  openMo('mo-acc');
+}
+function pickAcc(type,id){
+  S.acc[type]=id; closeMo('mo-acc');
+  const a=(AC[type]||[]).find(x=>x.id===id); if(!a)return;
+  const slot=document.getElementById(`aic-${type}`);
+  if(slot){slot.innerHTML=a.icon;slot.classList.toggle('has',id!=='none')}
+  const layerMap={glasses:'agG',hat:'agH',earrings:'agE',necklace:'agN',bracelet:'agBr',ring:'agR',shoes:'agS',bag:'agBg'};
+  const layer=document.getElementById(layerMap[type]);
+  if(layer)layer.innerHTML=(id!=='none'&&a.charSVG)?a.charSVG:'';
+  toast(`${type}: ${a.n}`);
+}
+
+// ─────────────────────────────────────
+// FILTER / TAB / SEARCH / NAV
+// ─────────────────────────────────────
+function catF(btn,cat){
+  S.cat=cat; document.querySelectorAll('.fc').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  buildWardrobe(cat,S.tab,S.q);
+}
+function switchTab(btn,tab){
+  S.tab=tab; document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  buildWardrobe(S.cat,tab,S.q);
+}
+function doSearch(q){S.q=q;buildWardrobe(S.cat,S.tab,q)}
+function navF(btn,filter){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  const map={all:'all',cultural:'cultural',modern:'modern',occasion:'dinner',seasonal:'summer'};
+  catF(document.querySelector(`.fc[onclick*="'${map[filter]}'"]`)||document.querySelector('.fc'),map[filter]);
+}
+
+// ─────────────────────────────────────
+// ZOOM
+// ─────────────────────────────────────
+function doZoom(f){
+  if(f===0)S.zoom=1; else S.zoom=Math.min(2.2,Math.max(0.4,S.zoom*f));
+  const w=document.getElementById('cwrap');
+  const hsc=0.82+(S.height*0.09);
+  w.style.transform=`scale(${S.zoom}) scaleY(${hsc})`;
+}
+
+// ─────────────────────────────────────
+// DARK MODE
+// ─────────────────────────────────────
+function toggleDark(){
+  S.dark=!S.dark; document.documentElement.setAttribute('data-theme',S.dark?'dark':'light');
+  const t=document.getElementById('tdark'); if(t)t.classList.toggle('on',S.dark);
+  toast(S.dark?'Dark mode on':'Light mode on');
+}
+function togSt(btn,key){btn.classList.toggle('on')}
+
+// ─────────────────────────────────────
+// CAMERA / PHOTO
+// ─────────────────────────────────────
+function loadPhoto(inp){
+  const file=inp.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{S.photoURL=e.target.result;
+    const img=document.getElementById('cimg');img.src=e.target.result;img.style.display='block';
+    document.getElementById('cph').style.display='none';
+  };r.readAsDataURL(file);
+}
+function applyPhoto(){
+  if(!S.photoURL){toast('Upload a photo first');return}
+  const layer=document.getElementById('photoL');
+  layer.setAttribute('opacity','0.82');
+  layer.innerHTML=`<defs><filter id="pf"><feColorMatrix type="saturate" values="0.12"/><feConvolveMatrix kernelMatrix="0 -0.5 0 -0.5 3 -0.5 0 -0.5 0" order="3" preserveAlpha="true"/></filter><clipPath id="pc"><rect x="58" y="178" width="84" height="160" rx="8"/></clipPath></defs><image href="${S.photoURL}" x="58" y="178" width="84" height="160" clip-path="url(#pc)" filter="url(#pf)" preserveAspectRatio="xMidYMid slice"/>`;
+  closeMo('mo-cam');
+  document.getElementById('clbl').textContent='Your outfit · Editorial Preview';
+  toast('Photo outfit applied ✦');
+}
+function clearPhoto(){
+  S.photoURL=null;
+  document.getElementById('cimg').style.display='none';
+  document.getElementById('cph').style.display='flex';
+  document.getElementById('photoL').innerHTML='';
+  document.getElementById('photoL').setAttribute('opacity','0');
+  document.getElementById('pinp').value='';
+}
+
+// ─────────────────────────────────────
+// MODALS
+// ─────────────────────────────────────
+function openMo(id){document.getElementById(id).classList.add('open')}
+function closeMo(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+// ─────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────
+let tTimer;
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ─────────────────────────────────────
+// BOOT
+// ─────────────────────────────────────
+init();
+</script>
+</body>
+</html>
